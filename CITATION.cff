@@ -8,7 +8,15 @@ authors:
     alias: XiaTiaoQAQ
     email: wangyifan@404.fan
 repository-code: "https://github.com/XiaTiaoQAQ/random-stepsize-gd"
-url: "https://github.com/XiaTiaoQAQ/random-stepsize-gd"
+url: "https://doi.org/10.5281/zenodo.24653003"
+doi: "10.5281/zenodo.24653003"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24653003"
+    description: "Zenodo archival DOI for version v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.24653002"
+    description: "Zenodo Concept DOI representing all versions"
 version: "v1.0.0"
 license: MIT
 date-released: "2026-11-29"

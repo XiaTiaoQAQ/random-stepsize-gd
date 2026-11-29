@@ -1,12 +1,14 @@
 # Arcsine Instability and Super-Silver Acceleration for Random-Stepsize Gradient Descent
 
 [![Verification](https://github.com/XiaTiaoQAQ/random-stepsize-gd/actions/workflows/verify.yml/badge.svg)](https://github.com/XiaTiaoQAQ/random-stepsize-gd/actions/workflows/verify.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24653003.svg)](https://doi.org/10.5281/zenodo.24653003)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **English** | [简体中文](README.zh-CN.md)
 
 **Author:** YiFan Wang (`wangyifan@404.fan`)  
 **Manuscript:** [`paper/main.pdf`](paper/main.pdf)  
+**Archival DOI (`v1.0.0`):** [10.5281/zenodo.24653003](https://doi.org/10.5281/zenodo.24653003) (Concept DOI, all versions: [10.5281/zenodo.24653002](https://doi.org/10.5281/zenodo.24653002))  
 **Verification:** Zero-dependency exact rational Python verifier (`verify.py`) + Lean 4.14.0 zero-axiom kernel audit (`lean/`)
 
 ---
@@ -162,8 +164,10 @@ cd paper && tectonic main.tex
   title        = {Arcsine Instability and Super-Silver Acceleration for Random-Stepsize Gradient Descent on General Smooth Convex Functions},
   year         = {2026},
   month        = nov,
-  howpublished = {\url{https://github.com/XiaTiaoQAQ/random-stepsize-gd}},
-  note         = {Version 1.0.0}
+  publisher    = {Zenodo},
+  version      = {v1.0.0},
+  doi          = {10.5281/zenodo.24653003},
+  url          = {https://doi.org/10.5281/zenodo.24653003}
 }
 ```
 
