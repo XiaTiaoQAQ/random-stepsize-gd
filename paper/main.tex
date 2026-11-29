@@ -1,0 +1,299 @@
+\documentclass[10.5pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,graphicx,xcolor,xurl}
+\usepackage[colorlinks=true,linkcolor={rgb:red,0.11;green,0.21;blue,0.34},citecolor={rgb:red,0.11;green,0.42;blue,0.35},urlcolor={rgb:red,0.11;green,0.21;blue,0.34}]{hyperref}
+\usepackage{enumitem,array}
+\setlist{nosep}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+
+\input{bounds}
+
+\title{\textbf{Arcsine Instability and Super-Silver Acceleration for Random-Stepsize Gradient Descent on General Smooth Convex Functions}}
+\author{YiFan Wang\thanks{Email: \texttt{wangyifan@404.fan}. Code, exact rational certificates, and Lean~4.14.0 verification artifacts: \url{https://github.com/XiaTiaoQAQ/random-stepsize-gd}.}}
+\date{November 29, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Altschuler and Parrilo (\emph{Found.\ Comput.\ Math.}, \texttt{arXiv:2412.05790v2}) proved that gradient descent with i.i.d.\ Arcsine inverse stepsizes attains full $O(\sqrt{\kappa}\log(1/\epsilon))$ acceleration on separable smooth strongly convex functions, and asked in Section~6 whether this acceleration extends to general nonseparable smooth convex functions and, if not, whether any other randomized stepsize schedule can beat the deterministic silver rate. We resolve both questions directly.
+
+First, we exhibit an explicit one-line nonseparable planar function $f_{m,M}\in\mathcal F_{m,M}(\R^2)$ on which i.i.d.\ Arcsine gradient descent diverges exponentially almost surely from every deterministic nonoptimal start for all $\kappa\ge 50$ (with unique family threshold $\kappa_*\in(48,50)$), together with a real-analytic smoothing $F_e$ and discrete Chebyshev-node instabilities ($K=3,4,5$). Piecewise-quadratic planar cone fans sharpen the divergence threshold to every $\kappa\ge 35$ (with $\kappa_*\in(34,35)$). Conversely, uniform all-dimension conditional drift certificates prove almost-sure exponential contraction for every objective in $\mathcal F_{m,M}(\R^d)$ across all finite dimensions through $\kappa=8.00001$ (and through $\kappa=9.07$ for positively two-homogeneous objectives), bracketing the global instability threshold within $8.00001\le\kappa_{\inf}<35$.
+
+Second, we construct an oblivious, recursively correlated random stepsize schedule using one fair coin per four-block level that attains worst-case expected terminal objective error $O(N^{-p})$ on every finite-dimensional smooth convex function $f\in\mathcal F_{0,M}$, with
+\[
+ p=\log_4(146/25)\in(1.272984,\,1.272985) \;>\; \log_2(1+\sqrt{2})\approx 1.271553,
+\]
+and strongly convex complexity $O(\kappa^{1/p}\log(1/\epsilon))$ with $1/p\in(0.785555,\,0.785556)$. Combined with the sharp deterministic lower bounds of Ye--Liu, Liu--Ye, and Jeong--Hong (\texttt{arXiv:2611.30100}), this establishes a strict exponent-level separation between randomized and predetermined deterministic stepsize schedules on general smooth convex functions, already visible at horizon $N=2$ ($77/1192 < 659/10000$).
+
+Third, we characterize the limits of independent identically distributed steps: constant steps uniquely minimize worst-case expected terminal error; every fixed-alphabet schedule with $K=o(\log\kappa)$ distinct lengths loses polynomial acceleration; no i.i.d.\ law achieves the $O(\sqrt{\kappa})$ root rate on planar objectives (with a strict polynomial loss for stable i.i.d.\ laws); yet a simple two-point i.i.d.\ schedule strictly improves the almost-sure root-metric leading coefficient over the optimal constant step from $2$ to more than $2.9002$. All numerical bounds, interpolation matrices, and stability certificates are verified by a dependency-free exact rational Python auditor and cross-checked in Lean~4.14.0 with zero axioms.
+\end{abstract}
+
+\section{Introduction and main results}\label{sec:intro}
+Let $0<m<M$, $\kappa=M/m$, $c=(M+m)/2$, $h=(M-m)/2$, and $q=(\sqrt\kappa-1)/(\sqrt\kappa+1)$. Write $\mathcal F_{m,M}(\R^d)$ for the class of differentiable $m$-strongly convex functions on $\R^d$ with globally $M$-Lipschitz gradient in Euclidean norm, and $\mathcal F_{0,M}(\R^d)$ for $M$-smooth convex functions with a minimizer $x_*$. Draw independent $U_t\sim\mathrm{Unif}[0,\pi]$, set $S_t=\cos U_t$, and consider gradient descent with i.i.d.\ Arcsine inverse stepsizes:
+\[
+ B_t=c+hS_t,\qquad x_{t+1}=x_t-B_t^{-1}\nabla f(x_t),\qquad
+ R_n=\big(\norm{x_n-x_*}/\norm{x_0-x_*}\big)^{1/n}.
+\]
+The density of $B_t$ on $(m,M)$ is $[\pi\sqrt{(B_t-m)(M-B_t)}]^{-1}$. Altschuler and Parrilo proved that $R_n\to q$ almost surely and in $L^1$ for functions separable in a fixed orthogonal basis (as well as radial and orthogonally block-radial objectives), together with finite-horizon concentration bounds \cite[Thms.~1.2 and~5.2]{AP}; see also \cite{PZ,Kalousek} for the classical quadratic setting. In Section~6 of \cite{AP}, the authors posed two open questions:
+\begin{enumerate}[label=(\roman*)]
+\item Does the Arcsine stepsize schedule achieve the same $O(\sqrt\kappa)$ acceleration on general (nonseparable) objectives in $\mathcal F_{m,M}$?
+\item If not, can any other randomized stepsize schedule beat the deterministic silver rate $\log_2(1+\sqrt2)$ on general smooth convex functions?
+\end{enumerate}
+
+The second question has acquired particular urgency following the recent sequence of lower bounds by Ye--Liu \cite{YL}, Liu--Ye \cite{LY}, Jung--Cho--Yun \cite{JCY}, and Jeong--Hong \cite{JH}, which prove that the silver exponent $p_{\mathrm{sil}}=\log_2(1+\sqrt2)\approx 1.271553$ is sharp (down to constant factors) for \emph{every} predetermined deterministic stepsize sequence on $\mathcal F_{0,M}$ and $\mathcal F_{m,M}$. Those lower bounds choose a hard function $f_h$ depending on the predetermined sequence $h$. Crucially, a randomized schedule $\mu$ flips the quantifier order ($\exists\mu\ \forall f$ rather than $\forall h\ \exists f_h$): conditioning on the random seed does not reduce a randomized schedule to the deterministic lower bound.
+
+Theorem~\ref{thm:main} and Proposition~\ref{prop:fans} resolve Question~(i) in the negative---showing not merely a loss of acceleration, but almost-sure exponential divergence on explicit two-dimensional objectives---while Propositions~\ref{prop:six}, \ref{prop:value}, and~\ref{prop:homogeneous-gauge} establish positive all-dimension stability bounds. Theorem~\ref{thm:random} and Corollary~\ref{cor:strong} resolve Question~(ii) in the affirmative, establishing a strict exponent separation between oblivious randomized and deterministic stepsizes. Sections~\ref{sec:other}--\ref{sec:iid} delineate the sharp boundary of what i.i.d.\ and few-length schedules can and cannot accomplish. Table~\ref{tab:summary} summarizes the main certified results.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.27\linewidth}p{.67\linewidth}@{}}
+\toprule
+Regime and metric & Certified worst-case result on general finite-dimensional objectives\\
+\midrule
+Arcsine, a.s.\ distance root &
+Every $f\in\mathcal F_{m,M}(\R^d)$ contracts through $\kappa=8.00001$ (Prop.~\ref{prop:value}); positively $2$-homogeneous objectives contract through $\kappa=9.07$ (Prop.~\ref{prop:homogeneous-gauge}). Explicit planar $f_{m,M}$ diverges for $\kappa\ge 50$ (Thm.~\ref{thm:main}); nonuniform $12$-cone fan diverges for every $\kappa\ge 35$ (Prop.~\ref{prop:fans}). Thus $8.00001\le\kappa_{\inf}<35$.\\[3pt]
+Correlated $4$-block random, expected gap &
+Oblivious $1$-coin recursive schedule attains $\E[f(x_N)-f_*]=O(N^{-p})$ on $\mathcal F_{0,M}$ with $p=\log_4(146/25)\in(1.272984,1.272985)>\log_2(1+\sqrt2)$ (Thm.~\ref{thm:random}), and $O(\kappa^{1/p}\log(1/\epsilon))$ on $\mathcal F_{m,M}$ with $1/p\in(0.785555,0.785556)$ (Cor.~\ref{cor:strong}). Already beats deterministic minimax at $N=2$: $77/1192 < 659/10000$ (Sec.~\ref{sec:recursive}).\\[3pt]
+i.i.d.\ steps, expected terminal error &
+Constant steps uniquely minimize worst-case expected terminal error on both $\mathcal F_{0,M}$ and $\mathcal F_{m,M}$, even for horizon-dependent i.i.d.\ laws and exchangeable mixtures (Thm.~\ref{thm:iid-risk}).\\[3pt]
+i.i.d.\ and few-length steps, a.s.\ root metric &
+$K=o(\log\kappa)$ distinct lengths lose polynomial acceleration (Thm.~\ref{thm:alphabet}). No i.i.d.\ law achieves $O(\sqrt\kappa)$ on planar $\mathcal F_{m,M}$, and stable i.i.d.\ laws incur a strict polynomial loss (Thm.~\ref{thm:iid-sqrt}, Cor.~\ref{cor:power-loss}). Yet two-point i.i.d.\ laws improve the best constant-step leading coefficient from $2$ to $>2.9002$ (Thm.~\ref{thm:rare-endpoint}, Prop.~\ref{prop:short-limit}).\\
+\bottomrule
+\end{tabular}
+\caption{Summary of certified theorems for random-stepsize gradient descent on general smooth convex objectives.}
+\label{tab:summary}
+\end{table}
+
+\paragraph{The one-line planar counterexample.}
+Set $a=13/25$, $b=3/5$, $d=1/4$. For $z=(x,y)\in\R^2$ define
+\begin{equation}
+ f_{m,M}(x,y)=\frac c2(x^2+y^2)+\frac h2\big(a x|x|+2bxy+d y|y|\big).       \label{eq:example}
+\end{equation}
+\begin{theorem}\label{thm:main}
+The function \eqref{eq:example} is nonseparable, belongs to $\mathcal F_{m,M}(\R^2)$, and has exact moduli $m,M$ and unique minimizer $0$. There is a constant $\gamma\in[\glo,\ghi]$, independent of $m,M$, such that for each deterministic $z_0\ne0$,
+\[
+ \frac1n\log\frac{\norm{z_n}}{\norm{z_0}}\longrightarrow \log q+\gamma
+ \quad\text{almost surely},\qquad
+ R_n\longrightarrow q e^\gamma\quad\text{almost surely and in }L^1 .
+\]
+The unique sign-change point for this family is $\kappa_*=\coth^2(\gamma/2)$, with $\critlo<\kappa_*<\crithi$. For $\kappa>\kappa_*$, $\Prob(R_n>1)\to1$. In dimension one the separable theorem applies, so two is the smallest possible dimension of a counterexample.
+\end{theorem}
+
+The probability-one assertion holds for every fixed initial point $z_0\neq 0$. The function \eqref{eq:example} is $C^{1,1}$ globally and smooth inside each open quadrant. A positively two-homogeneous function admitting a second-order Taylor expansion at zero is necessarily a quadratic form; Section~\ref{sec:smoothing} constructs a globally real-analytic smoothing $F_e$ with exact Hessian bounds $mI\preceq\nabla^2 F_e\preceq MI$ everywhere. Figure~\ref{fig:arcsine-instability} illustrates the rotating quadrant Hessians of $f_{1,100}$, an escaping Arcsine trajectory, and the certified stability phase diagram across all families.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../figures/arcsine_planar_instability.pdf}
+\caption{(a) Level sets and rotating principal Hessian axes across the four quadrants of $f_{1,100}(x,y)$, with an escaping Arcsine trajectory from $z_0=(0.45,0.15)$. (b) Certified asymptotic log-radius drift $\lim_{n\to\infty}\log R_n=\log q(\kappa)+\gamma$ across the separable benchmark and our planar counterexample families, showing the global stability bracket $8.00001\le\kappa_{\inf}<35$.}
+\label{fig:arcsine-instability}
+\end{figure}
+
+\section{The angular Markov chain and its exact one-step reward}\label{sec:angular}
+On each open quadrant, set $A=\left(\begin{smallmatrix} a\sgn x&b\\ b&d\sgn y\end{smallmatrix}\right)$. The normalized gradient perturbation is $Az=(a|x|+by,\,bx+d|y|)$, which is continuous across both coordinate axes. Both $I+A$ and $I-A$ are positive semidefinite in every quadrant: their diagonal entries are positive and $(1-a)(1-d)=(12/25)(3/4)=9/25=b^2$ bounds the off-diagonal square. Equality yields an eigenvalue $+1$ in the positive quadrant and $-1$ in the negative quadrant. Because Hessians are constant on open quadrants, both curvature bounds $m$ and $M$ are sharp even when an extremal eigenvector points outside the quadrant. Integrating along line segments (or translated segments followed by a limit) gives the global class membership $f_{m,M}\in\mathcal F_{m,M}(\R^2)$. Two interior Hessians differing only in the sign of $a$ have commutator with nonzero off-diagonal entry of magnitude $2abh^2$, whereas any fixed orthogonal separable representation would simultaneously diagonalize every Hessian. When $m=0$, $\psi(u)=u^T(I+A)u>0$ everywhere on the unit circle because a zero eigenvalue occurs only in the negative quadrant and its null vector has opposite-sign coordinates; hence the origin remains the unique minimizer.
+
+For $u=z/\norm z$ put $w=Au$ (using either adjacent matrix on an axis). Conditional on $u$, the update of direction and radius is
+\begin{equation}
+ T_s(u)=\frac{su-w}{\norm{su-w}},\qquad
+ \frac{\norm{z^+}}{\norm z}=\frac{\norm{su-w}}{a_0+s},\qquad a_0=c/h.       \label{eq:chain}
+\end{equation}
+An exact hit at zero has probability zero at each step. Write $P$ for the resulting direction Markov kernel on $S^1$. The normalization in \eqref{eq:example} removes $m,M$ completely from $P$. Antipodal points $u$ and $-u$ are distinct states because $A(-u)\neq -Au$.
+
+\begin{lemma}\label{lem:green}
+For a unit vector $u$ and any vector $w$ with $\norm{w}\le 1$, define
+\[
+ g(u,w)=\arcosh\frac{\norm{u+w}+\norm{u-w}}{2}.
+\]
+If $S=\cos U$ with $U\sim\mathrm{Unif}[0,\pi]$, then
+\[
+ \E\log\norm{Su-w}=-\log 2+g(u,w),\qquad
+ \E\log(a_0+S)=-\log 2-\log q.
+\]
+At $m=0$ the second identity holds with $a_0=q=1$.
+\end{lemma}
+\begin{proof}
+In the plane spanned by $u,w$, identify $w$ with $z=\langle u,w\rangle+i\norm{w-\langle u,w\rangle u}$, so that $\norm{Su-w}=|S-z|$. On $|\zeta|=1$ with $\zeta=e^{it}$, factor $\cos t-z=(\zeta^2-2z\zeta+1)/(2\zeta)$. The circle average of $\log|\zeta-\xi|$ is $\log^+|\xi|$, by the power series of $\log(1-\xi/\zeta)$ inside the unit disk and inversion outside it; at $|\xi|=1$ the logarithmic singularity is integrable and passes by radial limits. The two roots $\xi,\xi^{-1}$ are reciprocal, and for the outer root $|\xi|=s\ge 1$ we have $|z-1|+|z+1|=s+s^{-1}$ because $z\pm 1=(\xi\pm 1)^2/(2\xi)$, giving $\log s=g(u,w)$. Half- and full-circle averages of functions of $\cos t$ agree. Applying the same factorization at $z=-a_0$ yields outer modulus $a_0+\sqrt{a_0^2-1}=1/q$.
+\end{proof}
+
+Write $g(u)=g(u,Au)$. The conditional one-step log-radius drift is $\log q+g(u)$. This exact Green-function identity exposes the geometric mechanism behind divergence: $g(u)=0$ precisely when $Au$ is parallel to $u$. At every such eigenvector direction, the corresponding eigenvalue exceeds $-1$ (by the null-vector check above), so $T_s(u)=-u$ occurs with positive probability. At $-u$, both diagonal signs of $A$ flip; its commutator with $A$ has nonzero off-diagonal entry $2b(a\sgn x-d\sgn y)$, so the two symmetric $2\times 2$ matrices share no eigenvector (and no coordinate axis is an eigenvector). Consequently $g+Pg>0$ everywhere on $S^1$. Because at most one $s\in[-1,1]$ is singular at any $u$, dominated convergence in \eqref{eq:chain} makes $P$ Feller; compactness immediately implies $\min_{u\in S^1}(g+Pg)(u)>0$. Already the bounded potential $g/2$ proves a strictly positive drift offset---and hence divergence for all sufficiently large $\kappa$---purely qualitatively without any numerical computation.
+
+\paragraph{Control of logarithmic singularities.}
+For every real $t$ and $0<r\le 1$, splitting at $0$ and bounding $(1-s^2)^{-1/2}\le (1-|s|)^{-1/2}$ on each half gives $\Prob(|S-t|<r)\le 4\sqrt{r}$. Since $\norm{Su-w}\ge |S-\langle u,w\rangle|$, the negative log tail is at most $4e^{-v/2}$ at level $v>0$; the same bound holds for $\log(a_0+S)$, while positive parts are bounded for each $a_0$. Therefore the conditional second moments of log-radius increments are uniformly bounded (including at $m=0$). Any martingale difference sequence $D_t$ with uniformly bounded conditional second moments obeys $n^{-1}\sum_{t<n}D_t\to 0$ almost surely via the $L^2$-bounded martingale $\sum D_t/(t+1)$ and Kronecker's lemma.
+
+\section{Invariant law, certified threshold, and global stability bracket}\label{sec:cert}
+To obtain a single deterministic limit from every starting direction, parameterize the boundary of the unit $\ell^1$ diamond counterclockwise by perimeter coordinate $v\in[0,4)$, with the positive horizontal ray at $v=0$, and identify directions with rays through diamond points.
+
+\begin{lemma}\label{lem:doeblin}
+There exist $\eta>0$ and a probability measure $\nu$ on $S^1$ such that $P^5(u,\cdot)\ge\eta\nu(\cdot)$ for every direction $u\in S^1$.
+\end{lemma}
+\begin{proof}
+Let $C$ be the cone $x>0$, $|y/x|\le 1/7$. Subdivide each quadrant into $32$ equal diamond cells, so $C$ is the union of $8$ cells, and subdivide $[-1,1]$ into $64$ equal $s$-intervals. Starting from the $8$ cells of $C$, mark at each backward stage every input cell possessing at least one whole $s$-interval whose image lies inside the previously marked union. By the integer corner enclosure verified in \texttt{reachability} (and formally in \texttt{lean/Reachability.lean}), the numbers of marked cells at stages $0,1,2,3,4$ are $8,18,60,123,128$, covering the entire circle. Each chosen $s$-interval carries Arcsine mass at least $p=1/(32\pi)$, so $P^4(u,C)\ge p^4$ for all $u$.
+
+For $u\in C$ and $0\le s\le 1$, the downward component of $(sI-A)u$ is strictly positive, and the ratio of horizontal to downward component is below $-1/4$ at $s=0$ and above $1/4$ at $s=1$, since $b-(1+d)/7>0$ and $\min(a-b/7,\,1-a-b/7)>(b+(1+d)/7)/4$. Moreover, $|u\wedge Au|\ge 2/5$ on $C$ because $b(1-1/49)-(a+d)/7>(2/5)(1+1/49)$. The outgoing angle $\phi$ obeys $|d\phi/ds|=|u\wedge Au|/\norm{su-Au}^2$ and $|ds/d\phi|\ge |u\wedge Au|$, so its density is at least $2/(5\pi)$ across the fixed downward arc $J$ of slopes in $[-1/4,1/4]$. Choosing $\nu$ uniform on $J$ gives $\eta=p^4\cdot 2|J|/(5\pi)$.
+\end{proof}
+
+Doeblin minorization contracts total variation by $1-\eta$ every five steps, yielding a unique invariant probability $\pi_*$ for $P$ and uniform geometric mixing. Put $\gamma=\int g\,d\pi_*$. The Poisson solution $H=\sum_{j\ge 0}(P^j g-\gamma)$ converges uniformly and solves $(I-P)H=g-\gamma$. Telescoping with $H$ and applying the martingale strong law yields Theorem~\ref{thm:main}'s almost-sure limit and convergence of normalized expected logs; for $m>0$, $R_n$ is uniformly bounded by a constant depending only on $\kappa$, giving $L^1$ convergence. At $m=0$, the literal inverse-Arcsine law on $[0,M]$ obeys $\lim_{n\to\infty}\log R_n=\gamma>0$ almost surely.
+
+\paragraph{Angular coboundary certificate.}
+The continuous piecewise-linear potential $V$ in \path{certificates/circle.json} (linear in diamond perimeter coordinate across $2048$ knots, with $\osc V<2$) certifies simultaneously for all $u\in S^1$:
+\begin{equation}
+ \glo\ \le\ g(u)+(PV)(u)-V(u)\ \le\ \ghi .                  \label{eq:certificate}
+\end{equation}
+Integrating \eqref{eq:certificate} against $\pi_*$ encloses $\gamma\in[\glo,\ghi]$ without approximating $\pi_*$, and comparing against $-\log q(\kappa)$ places $\kappa_*=\coth^2(\gamma/2)\in(\critlo,\crithi)$. Figure~\ref{fig:coboundary} displays $g(u)$, the centered potential $V(v)-\bar{V}$, and all certified contraction and divergence thresholds.
+
+On any input cone with constant matrix $A$, setting $r=u^T Au$ gives $\norm{(I\pm A)u}^2=1-\det A+(\operatorname{tr}A\pm 2)r$ by Cayley--Hamilton, and $r'=2u^\perp\cdot Au$ has at most one interior zero on a cone of width below $\pi/2$. Concavity of $\sqrt{c_1+c_2 r}+\sqrt{c_3+c_4 r}$ places its minimum at an endpoint (or uses $g\ge 0$ at an interior eigenvector), while opposite monotonicities give the upper bound. Subdividing $U\in[0,\pi]$ into $4096$ (refined to $16384$) equal bins and enclosing cosines by repeated half-angle integer square roots, bilinearity in $(s,v)$ traps every outgoing ray inside the positive hull of four corner vectors $(sI-A)v$. All arithmetic uses exact outward-rounded integers and fractions; logarithms use the positive series in $z=(y-1)/(y+1)$ with explicit geometric tail bound.
+
+\paragraph{Finite-time concentration.}
+Since $\osc V<2$, for $\kappa\ge 4$ the conditional second moment of $Z=\log(\norm{z^+}/\norm z)+V(u^+)-V(u)$ is at most $256$: each squared negative log part has expectation at most $32$ by the tail integral above, positive parts are bounded by $1$ and $2$, and $(v_1+v_2+v_3)^2\le 3\sum v_i^2$. With $D=\log q+\glo$, orthogonality of centered conditional increments gives, for every $t>0$,
+\begin{equation}
+ \Prob\{\log R_n<D-t-\osc(V)/n\}\le 256/(nt^2).                \label{eq:hp}
+\end{equation}
+
+\paragraph{One-step universal stability bound.}
+For every $f\in\mathcal F_{m,M}(\R^d)$ and $z\neq x_*$, the centered normalized gradient $w=(\nabla f(z)/\norm{z-x_*}-cu)/h$ satisfies $\norm{w}\le 1$, where $u=(z-x_*)/\norm{z-x_*}$ (by mollifying $f$ and integrating the bounded Hessian along the segment from $x_*$ to $z$). Cauchy--Schwarz gives $(\norm{u+w}+\norm{u-w})/2\le\sqrt{2}$, so the conditional log drift is at most $\log q+\log(1+\sqrt{2})$, proving almost-sure exponential contraction for every $1<\kappa<3+2\sqrt{2}\approx 5.828$ in all dimensions. The next three subsections sharpen this universal contraction bound to $\kappa=8.00001$ (and $9.07$ for $2$-homogeneous objectives) and lower the explicit divergence threshold to $\kappa\ge 35$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../figures/angular_coboundary_and_chebyshev.pdf}
+\caption{(a) Exact one-step Green reward $g(u,Au)$ and certified coboundary potential $V(v)-\bar{V}$ along the unit $\ell^1$ diamond of $f_{m,M}$, highlighting the eigenvector zero $g(u)=0$ and non-zero antipodal reward $g(-u)>0$. (b) Summary of all certified universal contraction bounds and explicit Arcsine / Chebyshev-node divergence thresholds.}
+\label{fig:coboundary}
+\end{figure}
+
+\input{anglepair}
+\input{class-value}
+\input{homogeneous-gauge}
+\input{fans}
+
+\section{A real-analytic smoothing}\label{sec:smoothing}
+Although $\mathcal F_{m,M}$ includes the $C^{1,1}$ piecewise-quadratic gradient in \eqref{eq:example}, Arcsine instability is not an artifact of Hessian discontinuities. Fix $e>0$, set $J_e(t)=\int_0^t(\sqrt{s^2+e^2}-e)\,ds$, and replace $x|x|/2$ and $y|y|/2$ in \eqref{eq:example} by $J_e(x)$ and $J_e(y)$ (retaining coefficients $ha,hd$). Denote the resulting objective by $F_e$.
+
+\begin{proposition}\label{prop:analytic}
+For $m>0$ and $\kappa\ge\crithi$, $F_e$ is real analytic on $\R^2$, has unique minimizer $0$, and satisfies the sharp global Hessian bounds $mI\preceq\nabla^2 F_e(z)\preceq MI$ everywhere. The probability of exponential escape under i.i.d.\ Arcsine gradient descent tends to $1$ as $\norm{z_0}\to\infty$, uniformly in the initial direction.
+\end{proposition}
+\begin{proof}
+The two variable diagonal entries of the centered rescaled Hessian are $ax/\sqrt{x^2+e^2}$ and $dy/\sqrt{y^2+e^2}$, so $\nabla^2 F_e(z)$ is a convex combination of the four quadrant Hessians and approaches the sharp extremal matrices at infinity; varying a single coordinate shows noncommutation. Moreover $\nabla F_e(0)=0$, and the perturbation of $w$ in \eqref{eq:chain} has norm at most $(e/\norm z)\sqrt{a^2+d^2}<e/\norm z$. Lemma~\ref{lem:green} still gives the exact conditional log-norm drift, continuous on a compact domain. Outside $|S-\langle u,w\rangle|<v$, outgoing unit vectors differ by at most $2e/(v\norm z)$, while the exceptional event has probability at most $4\sqrt{v}$ and costs at most $\osc V$. Hence the corrected drift of $F_e$ approaches the homogeneous drift uniformly in angle as $\norm z\to\infty$. Choose $R>0$ and $d_0>0$ so that for $\norm z\ge R$ the corrected increment $Z$ has mean at least $d_0$.
+
+At fixed $m>0$, $a_0+S$ is bounded above and away from zero, and the uniform log-tail bound yields $\sup_z\E[|Z|^2 e^{v_0|Z|}\mid z]<\infty$ for any $0<v_0<1/2$. Taylor's bound for $e^{-vZ}$ gives $\E[e^{-vZ}\mid z]\le 1$ for sufficiently small $v>0$ outside radius $R$. Stopping the nonnegative supermartingale $e^{-v(\log\norm{z_t}+V(u_t))}$ upon first entry into $\{\norm z<R\}$ bounds the entrance probability by $(R e^{\osc V}/\norm{z_0})^v$. On the complementary event of never entering $\{\norm z<R\}$, the martingale strong law gives $\liminf_{n\to\infty} n^{-1}\log\norm{z_n}\ge d_0$.
+\end{proof}
+
+\section{Perturbed Arcsine laws, discrete Chebyshev nodes, and few-length bounds}\label{sec:other}
+\paragraph{Arcsine perturbations with memory.}
+Keep \eqref{eq:example} and allow the conditional law of $S_t$ given the past to have density $w_t$ relative to the reference Arcsine law $\mu$. If $\kappa\ge 100$ and $\int(w_t-1)^2\,d\mu\le 10^{-6}$ almost surely at every step, then every nonzero start still diverges exponentially almost surely: Cauchy--Schwarz and the conditional second-moment bound $256$ from \eqref{eq:hp} cost at most $16/1000$ in corrected drift, leaving $\glo+\log q(100)-0.016>0$, while uniform fourth log moments under $\mu$ preserve uniform second moments under $w_t\,d\mu$. In particular, conditional truncations removing reference mass at most $1/1000001$ (squared $L^2$ density distance $p/(1-p)=10^{-6}$) remain exponentially divergent.
+
+\paragraph{Discrete Chebyshev-node laws.}
+Take $S_t$ independently and uniformly on the $K$ Chebyshev nodes $\cos((2j-1)\pi/(2K))$, $1\le j\le K$. On every scalar quadratic with normalized curvature $z\in[-1,1]$, the log exponent is $\frac1K\log(|T_K(z)|/T_K(a_0))\le -\frac1K\log T_K(a_0)<0$, guaranteeing convergence on every finite-dimensional positive definite quadratic in $\mathcal F_{m,M}$. On \eqref{eq:example}, however, exact piecewise-constant coboundary certificates on $4096$ half-open diamond cells (\texttt{certificates/grid-\{3,4,5\}.json}) prove almost-sure exponential divergence:
+\begin{center}
+\begin{tabular}{@{}rrl@{}}
+\toprule
+Chebyshev nodes $K$ & Sufficient $\kappa$ & Certified a.s.\ lower bound on $\liminf \log R_n$\\
+\midrule
+$3$ & $\ge 1000$ & $0.003$\\
+$4$ & $\ge 55$ & $0.003$\\
+$5$ & $\ge 49$ & $0.006$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All nodes are separated from the eigenvalues of all four quadrant matrices, so conditional increments are bounded at fixed $m,M$; increasing $\kappa$ decreases each denominator $a_0+s$ while preserving all outgoing directions.
+
+\paragraph{A convergent class.}
+For $m>0$, the sector bound gives the pointwise distance multiplier $k(\alpha)=\max(|1-m\alpha|,|1-M\alpha|)$ on every objective in $\mathcal F_{m,M}$. Thus any i.i.d.\ stepsize law with $\E\log k(\alpha)<0$ contracts exponentially almost surely (e.g.\ any law supported in $[1/M,c_1/M]$ with $c_1<2$, or an arbitrarily long step mixed with a contraction with small probability).
+
+\subsection{A lower bound for schedules using few step lengths}\label{sec:alphabet}
+Assume $\kappa\ge 2$ and write $D_K=128\cdot 65^K$.
+\begin{lemma}\label{lem:alphabet}
+For any $K$ nonnegative step lengths $h_i$ and probability weights $p_i$, there exists $\lambda\in[m,M]$ such that
+\[
+ L(\lambda):=\sum_{i:p_i>0}p_i\log|1-h_i\lambda|\ \ge\ -D_K/\kappa.
+\]
+\end{lemma}
+\begin{proof}
+Clip steps above $1/m$ to $1/m$, which only decreases $|1-h_i\lambda|$ on $[m,M]$. For $X\sim\mathrm{Unif}[1,2]$ or $\mathrm{Unif}[3,4]$ and all $u\ge 0$,
+\begin{equation}
+ \E\log|1-uX|\ge -32u.                                         \label{eq:averaged}
+\end{equation}
+Indeed, for $u\le 1/8$ use $\log(1-uX)\ge -2uX$; otherwise write $\log u+\E\log|X-1/u|\ge -1-\log 16>-4\ge -32u$, since $\E\log|X-y|\ge -1-\log 2$ on any unit interval.
+
+If $L\ge 0$ anywhere we are done. Otherwise sort the clipped steps in increasing order. Steps below $4/M$ contribute total first moment at most $4/M$. For each remaining $h_j$, average $L(\lambda)$ at $\lambda=X/h_j$ with $X\sim\mathrm{Unif}[3,4]$ (lying inside $[m,M]$). Every $h_i\ge h_j$ contributes at least $\log 2\ge 1/2$, while indices $i<j$ contribute at least $-(32/h_j)\sum_{i<j}p_i h_i$ by \eqref{eq:averaged}. Negativity of the average gives $p_j h_j\le 64\sum_{i<j}p_i h_i$, so each step enlarges the accumulated first moment by at most a factor $65$, yielding $\sum p_i h_i\le 4\cdot 65^K/M$. Finally averaging $L(mX)$ for $X\sim\mathrm{Unif}[1,2]$ and applying \eqref{eq:averaged} gives $\E L(mX)\ge -D_K/\kappa$.
+\end{proof}
+
+\begin{theorem}\label{thm:alphabet}
+For each $m,M,K$ as above and each $\epsilon>0$, there exists a fixed finite-dimensional quadratic with spectrum in $[m,M]$ and a fixed start such that every realized scalar-step trajectory using at most $K$ distinct step lengths through time $n$ satisfies
+\[
+ R_n\ \ge\ d^{-1/(2n)}\exp(-D_K/\kappa-\epsilon),
+\]
+where $d$ is independent of $n$, the step values, their order, their correlations, and the rule selecting them. In particular, schedules using $K=o(\log\kappa)$ distinct lengths cannot guarantee polynomial acceleration in $\kappa$ in the almost-sure asymptotic root metric.
+\end{theorem}
+\begin{proof}
+Compactness of $[0,1/m]^K\times\Delta_K$ and continuity after small perturbation away from reciprocals give a finite subcover with witness curvatures $\lambda_1,\ldots,\lambda_d\in[m,M]$. Take the diagonal quadratic with these curvatures and initial coordinates $1/\sqrt{d}$. For any realized prefix, applying Lemma~\ref{lem:alphabet} to its empirical frequencies yields one coordinate whose log multiplier is at least $n(-D_K/\kappa-\epsilon)$, and unclipping only enlarges it. Appending \eqref{eq:example} as an independent planar block initialized at $0$ preserves the exact normalized error while making the objective genuinely nonseparable.
+\end{proof}
+
+For any objective-independent joint law on a common $K$-element alphabet, setting $p_i=n^{-1}\sum_{t<n}\Prob(h_t=h_i)$ and $m=M/(2D_K n)$ in Lemma~\ref{lem:alphabet} gives via Jensen
+\[
+ \sup_{f\in\mathcal F_{0,M}}\frac{\E[f(x_n)-f_*]}{M\norm{x_0-x_*}^2}\ \ge\ \frac{1}{4eD_K n},
+\]
+excluding any exponent above $1$ whenever $K=o(\log n)$. Grouping continuous steps above $4/M$ into $K$ multiplicative bands $[H_j,2H_j]$ yields the same bound with $128\cdot 129^K$ in place of $D_K$.
+
+\input{recursive}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../figures/super_silver_separation.pdf}
+\caption{(a) The $7$-node coupled four-block tree with exact rational bridge parameters, cross-branch interpolation links, and mass gain $r=146/25>(1+\sqrt2)^2$. (b) Worst-case expected objective error along horizons $N_k=4^k-1$ beating the sharp deterministic silver limit \cite{JH}, with inset showing the exact $N=2$ separation ($77/1192 < 659/10000$).}
+\label{fig:super-silver}
+\end{figure}
+
+\input{iid}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../figures/random_stepsize_landscape.pdf}
+\caption{(a) Guaranteed asymptotic root-metric leading coefficient $c(h,t)$ for two-point i.i.d.\ schedules (Theorem~\ref{thm:rare-endpoint} and Proposition~\ref{prop:short-limit}), beating the optimal constant-step coefficient $2$ up to $>2.9002$. (b) Comparison of strongly convex complexity exponents $\alpha$ in $O(\kappa^\alpha\log(1/\epsilon))$ across deterministic, i.i.d., and correlated randomized models.}
+\label{fig:landscape}
+\end{figure}
+
+\section{Verification architecture and open problems}\label{sec:verification}
+Every numerical claim, interpolation inequality, matrix factorization, and stability bracket in this paper is independently audited by a zero-dependency Python standard-library verifier (\texttt{python3 -B -S verify.py}) using exact integers, fractions, and outward-rounded interval arithmetic; no floating-point solver or Monte Carlo estimate enters any proof. In addition, nine self-contained Lean~4.14.0 modules under \texttt{lean/} verify the finite algebraic cores---including the quadrant eigenvalues, four-stage Doeblin reachability, all three planar cone fans, two-iterate angle-pair Bernstein inequalities, normalized-value envelope inequalities, the complete $7$-node recursive $14\times 14$ Gram matrix $LDL^T$ factorization, the exact two-step separation, stable-scale constants, and two-point i.i.d.\ identities---under \texttt{lean --trust=0} with zero axioms (\texttt{sh lean/run-audit.sh}). The stochastic limit theorems, Doeblin ergodicity, and recursive inductions are proved analytically in the text.
+
+Three sharp theoretical problems remain open:
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Exact Arcsine instability threshold:} narrowing the global all-dimension threshold bracket $8.00001\le\kappa_{\inf}<35$ (and the $2$-homogeneous bracket $9.07<\kappa_{\mathrm{hom}}<35$).
+\item \emph{Optimal randomized exponent:} determining whether general correlated oblivious schedules can reach full $O(N^{-2})$ / $O(\sqrt\kappa\log(1/\epsilon))$ acceleration on $\mathcal F_{0,M}$ and $\mathcal F_{m,M}$, or whether a fundamental exponent barrier strictly below $2$ persists for all randomized schedules.
+\item \emph{Sharp subpolynomial i.i.d.\ root factor:} determining the exact logarithmic or subpolynomial improvement achievable by general i.i.d.\ laws in the almost-sure root metric beyond the constant-factor improvement of Proposition~\ref{prop:short-limit}.
+\end{enumerate}
+
+\paragraph{Acknowledgments.}
+AI tools were used to assist with exploration and verification.
+
+\begin{thebibliography}{12}
+\bibitem{AP} J.~M. Altschuler and P.~A. Parrilo. Acceleration by random stepsizes: hedging, equalization, and the Arcsine stepsize schedule. \emph{Foundations of Computational Mathematics}, to appear. \href{https://arxiv.org/abs/2412.05790v2}{arXiv:2412.05790v2} (2026).
+\bibitem{GSW} B. Grimmer, K. Shu, and A.~L. Wang. Composing optimized stepsize schedules for gradient descent. \href{https://arxiv.org/abs/2410.16249v2}{arXiv:2410.16249v2} (2025).
+\bibitem{JH} Y. Jeong and Y. Hong. Silver rate is sharp for gradient descent. \href{https://arxiv.org/abs/2611.30100v1}{arXiv:2611.30100v1} (2026).
+\bibitem{JCY} M. Jung, H. Cho, and C. Yun. Stronger lower bounds for (non-)anytime acceleration of gradient descent. \href{https://arxiv.org/abs/2609.04032}{arXiv:2609.04032} (2026).
+\bibitem{Kalousek} Z. Kalousek. Steepest descent method with random step lengths. \emph{Foundations of Computational Mathematics} 17, 359--422 (2017).
+\bibitem{Kim} J. Kim. A proof of the exact convergence rate of gradient descent. \href{https://arxiv.org/abs/2412.04427}{arXiv:2412.04427} (2025).
+\bibitem{LY} K. Liu and Y. Ye. Silver rate is (almost) optimal for gradient descent: the strongly convex case. \href{https://arxiv.org/abs/2609.26873v2}{arXiv:2609.26873v2} (2026).
+\bibitem{PZ} L. Pronzato and A. Zhigljavsky. Gradient algorithms for quadratic optimization with fast convergence rates. \emph{Computational Optimization and Applications} 50, 597--617 (2011).
+\bibitem{THG} A.~B. Taylor, J.~M. Hendrickx, and F. Glineur. Smooth strongly convex interpolation and exact worst-case performance of first-order methods. \emph{Mathematical Programming} 161, 307--345 (2017).
+\bibitem{PGM} A.~B. Taylor, J.~M. Hendrickx, and F. Glineur. Exact worst-case convergence rates of the proximal gradient method for composite convex minimization. \emph{Journal of Optimization Theory and Applications} 178, 455--476 (2018).
+\bibitem{YL} Y. Ye and K. Liu. Silver rate is (almost) optimal for gradient descent. \href{https://arxiv.org/abs/2609.09152v3}{arXiv:2609.09152v3} (2026).
+\bibitem{Zhao} J. Zhao. Constant steps are $s$-composable: an exact interpolation certificate for gradient descent. \href{https://arxiv.org/abs/2609.11784}{arXiv:2609.11784} (2026).
+\end{thebibliography}
+
+\appendix
+\input{multipliers}
+\end{document}

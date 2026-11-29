@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "Arcsine Instability and Super-Silver Acceleration for Random-Stepsize Gradient Descent on General Smooth Convex Functions"
+message: "If you use these proofs, exact certificates, Lean 4 audits, or manuscripts in your research, please cite this work as below."
+type: software
+authors:
+  - family-names: Wang
+    given-names: YiFan
+    alias: XiaTiaoQAQ
+    email: wangyifan@404.fan
+repository-code: "https://github.com/XiaTiaoQAQ/random-stepsize-gd"
+url: "https://github.com/XiaTiaoQAQ/random-stepsize-gd"
+version: "v1.0.0"
+license: MIT
+date-released: "2026-11-29"
+keywords:
+  - gradient descent
+  - random stepsizes
+  - Arcsine stepsize schedule
+  - silver stepsize schedule
+  - stepsize hedging
+  - smooth convex optimization
+  - performance estimation problem
+  - counterexample
+  - Lean 4
+  - computer-assisted proof

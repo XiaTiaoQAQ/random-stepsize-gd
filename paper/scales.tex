@@ -1,0 +1,105 @@
+\subsection{Exclusion of square-root acceleration by i.i.d. steps}\label{sec:scales}
+A different argument controls the large-condition-number regime. It allows arbitrary distributions, including atoms, unbounded supports and laws depending on the condition number.
+
+\begin{theorem}\label{thm:iid-sqrt}
+Normalize $M=1$, let $m=\varepsilon=1/\kappa$, and fix $b>0$. For all sufficiently small $\varepsilon>0$, every i.i.d. law of nonnegative finite steps has at least one of the following properties.
+\begin{enumerate}
+\item On a scalar quadratic of curvature in $[\varepsilon,1]$, $\liminf_n\log R_n\ge-b\sqrt\varepsilon$ almost surely.
+\item On a fixed planar objective in $\mathcal F_{\varepsilon,1}$, $\liminf_n\log R_n>0$ almost surely for each fixed nonzero start.
+\end{enumerate}
+Consequently no such laws guarantee an almost-sure log contraction $-\Omega(1/\sqrt\kappa)$ uniformly on the class. If $T_j\sqrt{\varepsilon_j}$ is bounded below and $\varepsilon_j\downarrow0$, there also cannot be horizon-dependent i.i.d. laws with $\sup_{f,x_0}\E R_{T_j}\le \exp(-b\sqrt{\varepsilon_j})$ for all $j$.
+\end{theorem}
+
+\paragraph{A scale forced by scalar acceleration.}
+Suppose along a sequence $\varepsilon\downarrow0$ the first alternative fails. Clip $H$ from above at $1/\varepsilon$, writing $H_0=\min(H,1/\varepsilon)$. For $\lambda\in[\varepsilon,1]$ the clipped absolute scalar multiplier is no larger than the original. The scalar strong law gives
+\[
+ F(t)=\E\log|1-tH_0|\le-b\sqrt\varepsilon\quad(\varepsilon\le t\le1).
+\]
+The same bound follows from the hypothesized finite-horizon bound by Jensen. For $0<t<\varepsilon$ one also has $F(t)\le0$. Let
+\[
+ U(s)=\E\log(1+s H_0),\qquad A(s)=U(s)/\sqrt s.
+\]
+The following two identities hold for $s>0$:
+\begin{equation}\label{eq:poisson-scale}
+ A(s)=\frac1\pi\int_0^\infty\frac{F(t)}{(s+t)\sqrt t}\,dt,
+ \qquad \int_0^\infty F(t)t^{-3/2}\,dt=0.
+\end{equation}
+For a fixed $h>0$ the first is the Poisson integral for $\log|1+h w^2|$ at $w=\sqrt s$ in the right half-plane. Explicitly substitute $t=y^2$ and factor into $\log h+\log|iy-i/\sqrt h|+\log|iy+i/\sqrt h|$. The half-plane Poisson average of $\log|iy-ia|$ is $\log|\sqrt s-ia|$. This last identity also follows by the circle mean of the logarithm under $w=\sqrt s(1+\zeta)/(1-\zeta)$, including the integrable boundary logarithms. The second identity follows by letting $s\downarrow0$ for fixed $h$; the integral of $|\log|1-th||t^{-3/2}$ is a finite constant times $\sqrt h$. Boundedness of $H_0$ justifies Fubini in both identities even for step laws with atoms.
+
+For $X$ uniform on $[1/2,1]$, $\E_X\log|1-hX|\ge\log(1+h)-4$ for every $h\ge0$. For $h\le1/2$ use $1-hX\ge1/2$. Otherwise write the left side as $\log h+\E\log|X-1/h|$ and use the midpoint minimum $-1-\log4$. Thus $U(1)\le4$. For $t\ge1$, $F(t)\le4+\log t$. By the sign on $(0,1)$ and the second identity in \eqref{eq:poisson-scale}, the measures
+\[
+ D(dt)=|F(t)|t^{-3/2}\,dt
+ \quad\text{have total mass at most }24 .
+\]
+In particular $A(s)\le24/\pi$ for every $s>0$. For $X$ uniform on $[1,2]$ and $0\le u\le1$, $\E_X\log|1-uX|\ge-16\log(1+u)$. For $u\le1/4$ use $\log(1-2u)\ge-4u$ and $\log(1+u)\ge u/2$. For $u\ge1/4$ the average is at least $-1-\log8$ and $\log(1+u)\ge1/5$. Averaging $F$ on $[\varepsilon,2\varepsilon]$ gives $A(\varepsilon)\ge b/16$. Subtracting the two Poisson kernels at $s$ and $\varepsilon$, the nonpositive part of $F$ contributes a nonnegative difference for $s\ge\varepsilon$. Its positive part is supported on $[1,\infty)$ and costs at most $24s/\pi$. Hence $A(s)\ge b/16-24s/\pi$ for $s\ge\varepsilon$.
+
+Put $J=\log(1/\varepsilon)$. Choose a scale $\varepsilon^{3/4}\le s\le\varepsilon^{1/4}$ at which $D([s e^{-\sqrt J},s e^{\sqrt J}])\to0$ along the sequence. Such a scale exists by averaging over $\log s$ on an interval of length $J/2$ and using $\int D\le24$. For each fixed $z>0$,
+\[
+ |A(sz)-A(s)|\le \frac{|z-1|}{\pi}
+ \int\frac{st}{(s+t)(sz+t)}\,D(dt)\longrightarrow0 .
+\]
+On the selected window use its vanishing mass; outside, the kernel tends uniformly to zero. Pass to a subsequence on which $A(s)\to A_0\ge b/16$. Define the measures $\nu_s$ on $(0,\infty)$ by pushing forward the law of $H_0$ under $h\mapsto sh$, discarding any atom at zero, and dividing by $\sqrt s$. Then
+\[
+ \int\log(1+zx)\,d\nu_s(x)=\sqrt z\,A(sz)\longrightarrow A_0\sqrt z .
+\]
+For all $r>0$ one has, with absolute constants,
+\[
+ \int_{0<x\le r}x\,d\nu_s(x)\le C\sqrt r,\qquad
+ \nu_s([r,\infty))\le C/\sqrt r .
+\]
+For the first use $x\le2r\log(1+x/r)$ on $[0,r]$; for the second use $\log(1+x/r)\ge\log2$ for $x\ge r$. These bounds yield vague subsequential compactness and uniform control of both tails for the log transform (integrate the second bound by parts at infinity). Its unique limit is
+\begin{equation}\label{eq:stable-intensity}
+ d\nu(x)=\frac{A_0}{2\pi}x^{-3/2}\,dx .
+\end{equation}
+Indeed integration by parts gives $\int_0^\infty\log(1+zx)x^{-3/2}dx=2\pi\sqrt z$. Uniqueness follows by differentiating the transform at $z=1$ in all positive orders, which gives the moments of $y\,d\nu$ under $y=x/(1+x)$. This is a finite measure on $[0,1]$ and polynomials determine it.
+
+\paragraph{A planar objective for the limiting measure.}
+Take $f_{1,3}$ in \eqref{eq:example} and set $f_\sigma=3f_{1,3}/4+\sigma\norm{x}^2/8$, $1\le\sigma\le3$. In the notation of Section~2 write
+\[
+ p(u)=\det(u,Au),\qquad V_0(u)=p(u)^2/36,\qquad
+ z=a+i\,(3/4)p(u),\quad a=\langle u,\nabla f_\sigma(u)\rangle .
+\]
+Here $1\le a\le3$ and $|z|\le3$. For step $x$ the length multiplier is $|1-xz|$. Write $T_x$ for its direction after the step. We claim uniformly in $u,\sigma$ that
+\begin{equation}\label{eq:stable-positive}
+ \int_0^\infty [\log|1-xz|+V_0(T_x)-V_0(u)]x^{-3/2}\,dx\ \ge\ 1/2304 .
+\end{equation}
+The log integral is $2\pi\operatorname{Re}\sqrt{-z}$. This follows from the preceding integration-by-parts formula by analytic continuation off the positive $z$-axis and passage to the real boundary through the locally integrable logarithm. Its value is at least $(9/8)|p(u)|$, using $|z|+a\le6$ and $\pi/\sqrt3>3/2$.
+
+The function $p$ is $2$-Lipschitz on the circle, since $u\mapsto Au$ is a $1$-Lipschitz gradient on the plane, and $|p|\le1$. For $0<x\le1/6$, the positive radial component of $u-x\nabla f_\sigma(u)$ is at least $1/2$, whence $\norm{T_x-u}\le4x|p(u)|$. Thus $p(T_x)^2-p(u)^2\ge-16x p(u)^2$. For $x>1/6$ a lower bound is $-p(u)^2$. Integrating these bounds costs at most $(32/\sqrt6+2\sqrt6)p(u)^2<18p(u)^2$. To gain at small $p$, write $u=(u_1,u_2)$ and use
+\[
+ p(u)^2+p(-u)^2
+ =2(3/5)^2(u_1^2-u_2^2)^2+
+ 2((1/4)\sgn u_2-(13/25)\sgn u_1)^2u_1^2u_2^2
+ \ \ge\ 729/20000 .
+\]
+The identity uses the continuous values on the axes. If $|p(u)|\le1/128$, then $|p(-u)|\ge3/16$. For $x\ge2$ the negative radial component has magnitude at least $x/2$ and $\norm{T_x+u}\le4|p(u)|$. Hence $|p(T_x)|\ge1/8$ and the previous integral lower bound gains $\sqrt2/64$. Including the factor $1/36$ in $V_0$, the log term covers the loss since $(9/8)|p|-p^2/2\ge(5/8)|p|$. For $|p|\ge1/128$ this already exceeds $1/2304$; otherwise the gain is $\sqrt2/2304$. This proves \eqref{eq:stable-positive}.
+
+\paragraph{Transfer to actual steps.}
+Write $G_\sigma(u,x)$ for the integrand in square brackets in \eqref{eq:stable-positive} and set it to $-\infty$ at a zero. For $L>1$, its two-sided clipping $G_\sigma^{(L)}$ is a jointly continuous function, including at zeros. It is uniformly $O(x)$ near zero and bounded at infinity. The tail bounds on $\nu_s$, vague convergence and compactness in $u,\sigma$ yield uniform convergence of its integrals to those under \eqref{eq:stable-intensity} for each fixed $L$. For the limit measure the gain in \eqref{eq:stable-positive} is retained up to an arbitrarily small error when $L$ is large: only upper clipping can reduce the integral, and the positive tail is bounded by $\log(1+3x)+\osc V_0$ at large $x$.
+
+To undo lower clipping, write the quadrant eigenvalues as $e_j(\sigma)=3e_j/4+\sigma/4\in[1,3]$. Negative clipping losses for $L$ large are supported on $1/6\le x\le2$. Uniform $\sigma$ on $[1,3]$ gives $\Pr_\sigma(|1-x e_j(\sigma)|<t)\le24t$ there. The $\nu_s$ masses of this compact interval are bounded uniformly. Thus for each $s$ one may choose $\sigma_s$ with integrated lower-clipping loss $O(e^{-L})$ uniformly in $u$, and finite integrated squared negative logarithms on that interval. One uses the sum of the eigenvalue tails as a single envelope for all directions. First choose $L$ so large that these losses and the limiting upper-clipping error together are below $A_0/(8\pi\cdot2304)$. Then take $s$ sufficiently far along the subsequence. The actual one-sided capped, corrected increment has conditional mean at least $c\sqrt s$ for some fixed $c>0$. In this statement one may replace $sH_0$ by $sH$: where they differ both arguments are at least $s/\varepsilon\to\infty$, so both one-sided capped rewards equal $L$ uniformly in direction. The contribution at step zero is zero.
+
+Now use the fixed objective $s f_{\sigma_s}$, which has curvature in $[s,3s]\subset[\varepsilon,1]$. The direction-wise conditional second moments of the one-sided capped log increment are bounded for each selected law. The martingale strong law and boundedness of $V_0$ give the second alternative of Theorem~\ref{thm:iid-sqrt}. If both alternatives failed at arbitrarily small $\varepsilon$, the subsequence just constructed would contradict that failure. For the finite-horizon assertion the same conditional means give $\E R_T\ge\exp(c\sqrt s-\osc(V_0)/T)$; here $T\sqrt s\to\infty$. This contradicts the hypothesized finite-horizon bound. As before, two inactive endpoint coordinates may be appended to attain both specified moduli.
+
+\paragraph{A polynomial loss for stable i.i.d. laws.}
+The same scale argument gives more than failure of the endpoint order. The exponent improvement below is existential.
+
+\begin{corollary}\label{cor:power-loss}
+There are absolute constants $C<\infty$ and $\eta>0$ such that, for all sufficiently large $\kappa$, every i.i.d. law either has a scalar or planar example with a positive almost-sure lower log exponent, or has a scalar example with almost-sure $\liminf\log R_n\ge-C\kappa^{-1/2-\eta}$.
+\end{corollary}
+\begin{proof}
+Assume there is no positive example of either kind. If $H$ is almost surely zero the conclusion is immediate. Otherwise $A(s)>0$. The clipped scalar tests give $F\le0$ on $(0,1]$, and all the bounds on $D$ and $A$ used above, which only required this sign. Define
+\[
+ B(s)=\frac1\pi\int\frac{st}{(s+t)^2}\,D(dt).
+\]
+We claim there are absolute $K<\infty$ and $0<\eta\le1/2$ such that
+$B(s)\ge\eta A(s)$ whenever $K\varepsilon\le s\le1/3$. Otherwise take a sequence with $s/\varepsilon\to\infty$ and $B(s)/A(s)\to0$. For every fixed $z>0$, the Poisson kernels imply
+$|A(sz)-A(s)|\le |z-1|\max(1,1/z)B(s)$. Now divide the pushforward measure by $U(s)$ instead of $\sqrt s$. Its log transform converges pointwise to $\sqrt z$. These normalized measures again converge vaguely to $x^{-3/2}dx/(2\pi)$. For detail, for each fixed $r>0$ the preceding small-$x$ estimate gives a limiting upper bound $2\sqrt r$ on $\int_{x\le r}x$. The masses on any compact subinterval are bounded. To control the log transform at infinity, for $x\ge R\ge1$ use $\log(1+x)\le2\log(1+x/\sqrt R)$ and the limiting transform at $z=1/\sqrt R$. The same bound up to a factor depending on $z$ applies to $\log(1+zx)$. This yields tight tails for passing to the transform and the earlier moment identification applies. The transfer proof following \eqref{eq:stable-positive} now gives a planar log drift at least $c U(s)>0$, since $s/\varepsilon\to\infty$ and $s\le1/3$. This contradicts the assumed absence of a positive example and proves the claim.
+
+Differentiate \eqref{eq:poisson-scale} at $s>0$. The positive part of $F$ is supported on $[1,\infty)$, where $st/(s+t)^2\le s$. Consequently
+\[
+ s A'(s)\ge B(s)-48s/\pi\ge\eta A(s)-48s/\pi
+ \quad (K\varepsilon\le s\le1/3).
+\]
+Integrate the derivative of $s^{-\eta} A(s)$ back from $1/3$, using $A(1/3)\le24/\pi$ and $\eta\le1/2$. This gives $A(s)\le C_1s^\eta$ throughout this interval. Subtracting the kernels as before shows $A(\varepsilon)\le A(K\varepsilon)+24K\varepsilon/\pi$. Therefore $U(\varepsilon)\le C_2\varepsilon^{1/2+\eta}$. The scalar average over $[\varepsilon,2\varepsilon]$ is at least $-16U(\varepsilon)$, giving the desired scalar log lower bound, also after undoing the clipping.
+\end{proof}

@@ -1,0 +1,25 @@
+{
+  "title": "Arcsine Instability and Super-Silver Acceleration for Random-Stepsize Gradient Descent on General Smooth Convex Functions",
+  "description": "<p>Resolution of both open problems posed in Section 6 of Altschuler and Parrilo (<a href=\"https://arxiv.org/abs/2412.05790\">arXiv:2412.05790v2</a>, <em>Foundations of Computational Mathematics</em>) on gradient descent with predetermined random scalar stepsizes for general (nonseparable) smooth convex optimization.</p><ul><li><strong>Arcsine Instability on General Objectives (Negative Answer to Question 1):</strong> On the explicit planar nonseparable strongly convex objective <em>f<sub>m,M</sub></em>(<em>x</em>,<em>y</em>) = (<em>c</em>/2)(<em>x</em><sup>2</sup>+<em>y</em><sup>2</sup>) + (<em>h</em>/2)((13/25)<em>x</em>|<em>x</em>| + (6/5)<em>xy</em> + (1/4)<em>y</em>|<em>y</em>|), gradient descent with i.i.d. inverse-Arcsine steps diverges exponentially almost surely and in <em>L</em><sup>1</sup> from every fixed nonoptimal start at every condition number &kappa; &ge; 50 (threshold &kappa;<sub>*</sub> &isin; (48, 50)), with a real-analytic smoothing and discrete Chebyshev-node counterparts (<em>K</em> = 3, 4, 5). Nonuniform twelve-cone planar objectives push instability down to every &kappa; &ge; 35 (&kappa;<sub>*</sub> &isin; (34, 35)), while universal all-dimension potential certificates establish exponential contraction through &kappa; = 8 + 10<sup>&minus;5</sup> (and through &kappa; = 9.07 for positively two-homogeneous objectives), strictly bracketing the global instability infimum in [8.00001, 35).</li><li><strong>Super-Silver Acceleration via Correlated Random Steps (Affirmative Answer to Question 2):</strong> An oblivious one-coin four-block recursive schedule of predetermined positive scalar steps (sampled before the first gradient query) achieves worst-case expected terminal objective error <em>O</em>(<em>M</em>&Vert;<em>x</em><sub>0</sub>&minus;<em>x</em><sub>*</sub>&Vert;<sup>2</sup>(<em>T</em>+1)<sup>&minus;<em>p</em></sup>) on <em>every</em> smooth convex function in every finite dimension with <strong><em>p</em> = log<sub>4</sub>(146/25) &approx; 1.272984 &gt; log<sub>2</sub>(1+&radic;2) &approx; 1.271553</strong>, and strong-convexity complexity <em>O</em>(&kappa;<sup>1/<em>p</em></sup> log(1/&epsilon;)) (1/<em>p</em> &approx; 0.785555 &lt; 0.786441). Together with the sharp deterministic lower bound of Jeong and Hong (<a href=\"https://arxiv.org/abs/2611.30100\">arXiv:2611.30100</a>) and Ye and Liu (<a href=\"https://arxiv.org/abs/2609.09152\">arXiv:2609.09152</a>), this proves a strict exponent-level separation between randomized and deterministic predetermined stepsizes. An exact two-step minimax separation (77/1192 &lt; 659/10000) is also certified.</li><li><strong>Exact i.i.d. and Few-Step-Length Obstructions:</strong> For i.i.d. nonnegative steps, constant steps uniquely optimize worst-case expected terminal error in both smooth convex and strongly convex classes; schedules using <em>o</em>(log &kappa;) distinct lengths cannot achieve polynomial acceleration; no i.i.d. law achieves <em>O</em>(&radic;&kappa;) almost-sure root acceleration on planar objectives (incurring an absolute polynomial loss); yet a two-point i.i.d. law strictly improves the constant-step leading coefficient in the root metric from 2 to &gt;2.9002.</li></ul><p>All 13 JSON certificates replay with Python 3.10+ standard library only (<code>python3 -B -S verify.py</code>), accompanied by 9 dependency-free Lean 4.14.0 (<code>Std</code>-only, <code>--trust=0</code>) kernel audit files with zero custom axioms and zero <code>sorry</code>, a streamlined manuscript PDF/LaTeX, and reproducible publication-grade figures.</p><p>Repository: <a href=\"https://github.com/XiaTiaoQAQ/random-stepsize-gd\">https://github.com/XiaTiaoQAQ/random-stepsize-gd</a> &middot; Contact: <a href=\"mailto:wangyifan@404.fan\">wangyifan@404.fan</a></p>",
+  "creators": [
+    {
+      "name": "Wang, YiFan"
+    }
+  ],
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "keywords": [
+    "gradient descent",
+    "random stepsizes",
+    "Arcsine stepsize schedule",
+    "silver stepsize schedule",
+    "stepsize hedging",
+    "smooth convex optimization",
+    "performance estimation problem",
+    "counterexample",
+    "Lean 4",
+    "computer-assisted proof"
+  ],
+  "notes": "Contact: wangyifan@404.fan. Acknowledgments: AI tools were used to assist with exploration and verification."
+}

@@ -1,0 +1,134 @@
+\section{A correlated random schedule with a larger exponent}\label{sec:recursive}
+The steps in this section can all be sampled before the first oracle call. One coin couples two bridge lengths within each composition. The dimension, the function and the initial point do not enter their law. We assume throughout that a minimizer $x_*$ exists. Normalize the objective to $f/M$ for the construction and its proof, so that its gradient is $1$-Lipschitz. The theorems below state the bounds in the original units.
+
+\paragraph{Schedule.}
+Set $r=146/25$. The level-zero block is the empty schedule. A level-$k$ block has $N_k=4^k-1$ steps and mass $R_k=1+\sum h_t=r^k$, with $h_t$ the dimensionless step. To make a level-$(k+1)$ block, sample four independent level-$k$ blocks and insert between them three gradient steps of lengths $1+R_k b_1,1+R_k b_2,1+R_k b_3$. A new fair coin gives the following joint law, independent of the four children.
+\[
+\begin{array}{c|ccc|c}
+ & b_1& b_2 & b_3 & b_1+b_2+b_3\\\hline
+ \text{low} &1/4 &88/75 &5/12 &46/25\\
+ \text{high}&3/5 &247/300&5/12 &46/25
+\end{array}
+\]
+The physical step is $h_t/M$. The length recursion is $N_{k+1}=4N_k+3$. The sum of steps is $4(R_k-1)+3+R_k\sum_j b_j=rR_k-1$ on either branch.
+
+\begin{theorem}\label{thm:random}
+For every $M$-smooth convex function in every finite dimension and every deterministic start $x$, the terminal point $Y$ of a level-$k$ block of mass $R$ satisfies
+\begin{equation}\label{eq:random-energy}
+ \E\!\left[\norm{Y-x_*}^2+\frac{2(R-1)}M\big(f(Y)-f_*\big)
+          +\frac{R(R-1)}{M^2}\norm{\nabla f(Y)}^2\right]\le\norm{x-x_*}^2 .
+\end{equation}
+For a prescribed horizon $T$, take the largest $k$ with $N_k\le T$ and pad the block with steps of size $1/M$. With $p=\log_4(146/25)$ this yields
+\[
+ \E[f(x_T)-f_*]=O\!\big(M\norm{x_0-x_*}^2 (T+1)^{-p}\big),\qquad
+ 1.272984<p<1.272985 .
+\]
+In particular $p>\log_2(1+\sqrt2)$.
+\end{theorem}
+
+\begin{corollary}\label{cor:strong}
+On $\mathcal F_{m,M}$ with $m>0$, repeat fresh independent blocks at the least level $k$ with $r^k-1\ge2\kappa$. Write $N=N_k$. After $b$ blocks the expected squared distance and expected objective error are each at most $2^{-b}$ times their initial values. Thus a relative factor $\epsilon$ in either expectation takes $O(\kappa^{1/p}\log(1/\epsilon))$ steps, where $0.785555<1/p<0.785556$. For each fixed nonoptimal start, along this single infinite schedule,
+\[
+ \limsup_{n\to\infty} R_n\le 2^{-1/(2N)}\quad\text{a.s.},\qquad
+ \limsup_{n\to\infty}\E R_n\le 2^{-1/(2N)} .
+\]
+\end{corollary}
+
+For a fixed strong convexity parameter and smoothness bound, the infinite law uses $5k$ possible physical step lengths. Indeed each scale contributes the five distinct bridge coefficients in the table, and the smallest coefficient at the next scale exceeds the largest at the current scale since $r/4>88/75$. Thus the required number of distinct lengths is $\Theta(\log\kappa)$ as $\kappa\to\infty$, consistent with the obstruction in Theorem~\ref{thm:alphabet}.
+
+\subsection{Interpolation across the random branches}
+The mixed terminal energy in \eqref{eq:random-energy} is closely related to deterministic $s$-composability \cite{GSW,Zhao}. We keep also the weighted intercepts of the gradients queried inside each block. They allow full-function interpolation between outcomes of different coin tosses. The smooth convex interpolation inequality \cite{THG} gives, at any two points $s,y$ of a single function,
+\begin{equation}\label{eq:intercept}
+ K_s\ge B_y+\langle g_y,s-g_s\rangle,\qquad
+ K_y=f(y)-\tfrac12\norm{g_y}^2,\quad
+ B_y=K_y-\langle g_y,y-g_y\rangle ,
+\end{equation}
+where $g_y=\nabla f(y)$ and $M=1$. For completeness, apply the descent lemma to the convex function $f(u)-\langle g_y,u\rangle$ at $u=s$, with its minimizer $y$. This gives $f(s)-f(y)-\langle g_y,s-y\rangle\ge\tfrac12\norm{g_s-g_y}^2$, which expands to \eqref{eq:intercept}.
+
+For a block with start $x$, endpoint $Y$, endpoint gradient $g$, actual steps $h_j$ at points $x_j$, and mass $R=1+\sum_j h_j$, define
+\begin{align*}
+ X&=x/R, & z&=(Y-g)/R, & u&=X-z=(\sum_j h_jg_{x_j}+g)/R,\\
+ F&=K_Y/R, & D&=(\sum_j h_j B_{x_j}+B_Y)/R^2 .
+\end{align*}
+Define the scalar
+\[
+ J=D-F+\langle u,X\rangle-\tfrac12\norm{u}^2-\tfrac12\norm{g}^2 .
+\]
+The induction assertion is $\E J\ge0$ for every deterministic start and function. It holds conditionally on any past when the next block is sampled independently. Translating all positions by $s$ and the function with them shifts $X,z$ by $s/R$ and $D$ by $-\langle u,s\rangle/R$. Thus $J$ is unchanged, and we can use origin at the start of the parent block. For the empty block $u=g$ and $J=0$ by substitution.
+
+If $i,j$ are any two blocks of the same mass from the same function, \eqref{eq:intercept} gives two pathwise inequalities
+\begin{equation}\label{eq:two-interp}
+ E_{ij}=F_i-F_j-\langle g_j,z_i-z_j\rangle\ge0,\qquad
+ A_{ij}=F_i-D_j-\langle u_j,z_i\rangle\ge0 .
+\end{equation}
+For the first use the two endpoints. For the second average the inequality at endpoint $i$ against all the queries of $j$, weighted by $h_t$ plus unit weight at the endpoint, then divide by $R$. Every weight is nonnegative. In particular $i$ and $j$ may occur on different branches.
+
+\subsection{One exact four-block inequality}
+For the purpose of the proof, couple the alternatives on a seven-node tree. The low path uses nodes $(0,1,3,5)$ and the high path $(0,2,4,6)$. Attach an independent child schedule to every node, sharing the first node. The two leaf trajectories have the correct marginal laws conditional on the fair parent coin. For either path write $i\to j$ for a bridge with coefficient $b_i$. Then
+\[
+ X_0=0,\qquad z_i=X_i-u_i,\qquad X_j=z_i-b_i g_i .
+\]
+For the parent on this path, let its quantities carry a prime and denote its last node by $\ell$. An internal child's endpoint acquires additional weight $Rb_i$ when used for the next bridge. Therefore
+\[
+ r^2D'=\sum_{i\text{ on path}}D_i+\sum_{i\to j} b_i(F_i-\langle g_i,z_i\rangle),\quad
+ rF'=F_\ell,\quad rz'=z_\ell,\quad X'=0 .
+\]
+All four identities hold on each realized trajectory. In particular $r^2J'=C_{\omega}$, where
+\begin{equation}\label{eq:four-cost}
+ C_{\omega}=\sum_{i\text{ on path}}D_i
+   +\sum_{i\to j} b_i(F_i-\langle g_i,z_i\rangle)
+   -rF_\ell-\tfrac12\norm{z_\ell}^2-\tfrac12r^2\norm{g_\ell}^2 .
+\end{equation}
+
+\begin{lemma}\label{lem:gram}
+There exist fixed nonnegative rational coefficients $a_i,e_{ij},d_{ij}$ such that, for the formal vectors $u_i,g_i$ and scalars $F_i,D_i$ on this tree,
+\[
+ \frac{C_{\rm low}+C_{\rm high}}2
+ \ \ge\ \sum_i a_i J_i+\sum_{i\ne j}e_{ij} E_{ij}+\sum_{i,j}d_{ij} A_{ij}.
+\]
+\end{lemma}
+\begin{proof}
+The nonzero coefficients are the 79 rational entries of
+\texttt{certificates/recursive-four-block.json}, labeled respectively
+\texttt{local/i}, \texttt{end/i/j} and \texttt{average/i/j}. Appendix~\ref{app:integers} also lists the full witness. All have common denominator $37{,}500{,}000$ after rescaling. Here we give the matrix verification so that the supplied integers specify a proof in arbitrary dimension.
+
+Order the 14 vector variables as $v=(u_0,\ldots,u_6,g_0,\ldots,g_6)$. Give each its corresponding unit coordinate vector. Compute the coefficient vectors of $X,z$ by the three tree equations above. In each inner product of two coefficient vectors $a,b$, add $(ab^\top+ba^\top)/2$ to the corresponding matrix. Subtract the weighted right side of the lemma from the left side using \eqref{eq:two-interp} and \eqref{eq:four-cost}. Every $F_i$ and $D_i$ coefficient is zero. The residual is $\sum_{ij} H_{ij}\langle v_i,v_j\rangle$ with symmetric rational $H$. Its row sums are zero and its rows $0,12,13$ are zero. Its principal submatrix on indices $2,\ldots,11$ has ten strictly positive successive Schur pivots. Subtracting a multiple of the all-ones vector and then multiples of $e_0,e_{12},e_{13}$ from any test vector makes its remaining coordinates lie in this principal submatrix without changing the quadratic form. Hence $H\succeq0$. Summing this scalar form over Euclidean coordinates proves the lemma.
+
+The Python verifier constructs $H$ with fractions and takes exact Schur complements. The Lean audit independently collects the coefficients of products with each $u_i$ and $g_i$ in \eqref{eq:four-cost} and the three families of constraints. It symmetrizes these coefficients, includes both leaf squared norms, and checks the linear balances, the kernel and every fraction-free Schur step of the integer matrix $8\,(37{,}500{,}000)\,300^2 H$. Both computations are independent of the optimization software used to search for coefficients.
+\end{proof}
+Taking expectations in Lemma~\ref{lem:gram}, each interpolation term is nonnegative on every realization, and each $\E J_i\ge0$ by induction conditional on that node's starting point. Child coins are independent of their starting points, including on the alternative branch. The weights are constant. The fair average on the left has expectation $r^2\E J'$, which finishes the induction. Cross-branch constraints can be used because the objective function is fixed before the coins are drawn.
+
+\subsection{Terminal guarantees}
+Write $v=x-Y=\sum_j h_jg_{x_j}$. Expanding $J$ and cancelling all inner products with $g$ gives
+\[
+ 2R^2J=2\sum_jh_j(B_{x_j}-f(Y))
+          +2\langle v,x\rangle-\norm{v}^2-R(R-1)\norm{g}^2 .
+\]
+From \eqref{eq:intercept} at $s=x_*$, $B_{x_j}\le f_*-\langle g_{x_j},x_*\rangle$. The resulting squared-distance term is
+$2\langle v,x-x_*\rangle-\norm{v}^2=\norm{x-x_*}^2-\norm{Y-x_*}^2$.
+Taking expectations and restoring $M$ proves \eqref{eq:random-energy}. For $T\ge3$, $R\ge r$, $R>(T+1)^p/r$ and $R-1\ge(1-1/r)R$. Padding decreases the objective by the descent lemma. For $T<3$ use $f(x_0)-f_*\le M\norm{x_0-x_*}^2/2$. Finally $(r-3)^2-8=41/625>0$ with $r>3$, so $r>(1+\sqrt2)^2$. This proves Theorem~\ref{thm:random}. Markov's inequality gives the same fixed-horizon power at any fixed confidence. Moreover $p>1$, so the terminal objective errors converge almost surely to zero for any coupling of the runs indexed by their prescribed horizons, by summability and Borel--Cantelli.
+
+For the strongly convex case let $d(x)=\norm{x-x_*}$ and $e(x)=f(x)-f_*$. Strong convexity and \eqref{eq:random-energy} give
+\[
+ \E d(Y)^2\le \frac{d(x)^2}{1+(R-1)/\kappa},\qquad
+ \E e(Y)\le \frac{\kappa}{R-1}e(x).
+\]
+With $R-1\ge2\kappa$ both factors are at most $1/2$. Minimality of the level gives $4^k=O(\kappa^{1/p})$. Conditioning on preceding blocks proves the relative expectation bounds. At an intermediate step $h/M$, $d(x^+)\le(1+h)d(x)$, so there is a finite $C_\kappa$ bounding the squared amplification within any partial block of this fixed size. Thus $\E[d(x_n)^2/d(x_0)^2]\le C_\kappa2^{-\lfloor n/N\rfloor}$. Jensen gives the claimed upper bound on $\limsup\E R_n$. For any $\eta>0$ Markov's inequality makes the probability that $R_n>2^{-1/(2N)}e^\eta$ summable in $n$. Applying Borel--Cantelli for countably many $\eta\downarrow0$ proves Corollary~\ref{cor:strong}.
+
+\subsection{An exact two-step separation}
+A shorter experiment gives a separate, finite-horizon comparison. Normalize $M=1$ and $\norm{x_0-x_*}=1$. Choose $(8/7,9/4)$ with probability $4/11$ and $(13/7,3/2)$ otherwise. Its exact worst-case expected final gap is $77/1192$. Every deterministic nonnegative pair has worst-case final gap at least $659/10000>77/1192$.
+
+For the upper bound use the common starting point and the two queries and endpoints on the two branches. Include $x_*$ and write the interpolation slack as
+\[
+ I_{ij}=f_i-f_j-\langle g_j,x_i-x_j\rangle-\tfrac12\norm{g_i-g_j}^2\ge0.
+\]
+The 25 rational weights in \texttt{certificates/pep-two-step.json} express $(77/1192)\norm{x_0-x_*}^2-\E[f(x_2)-f_*]$ as a nonnegative sum of these slacks plus a positive semidefinite form on the six vectors $x_0-x_*$ and the five gradients. The componentwise flow balance is checked by \texttt{pep\_exact.py}. The residual kills the vector $(1,\delta,\ldots,\delta)$ for $\delta=77/596$, and has a positive definite five-dimensional complementary minor. The one-dimensional Huber function $H_\delta(t)=t^2/2$ for $|t|\le\delta$, continuing affinely with slopes $\pm\delta$, has weighted mean terminal gap exactly $77/1192$ for $x_0=1$.
+
+For deterministic steps $h,k\ge0$, twice the worst-case gap is at least the largest of
+\[
+ \frac1{1+2(h+k)},\qquad
+ (1-h)^2(1-k)^2,\qquad
+ \frac{(k-1)_+^2}{(1+h)^2},\qquad
+ \frac{(h-1)_+^2}{1+2k}.
+\]
+The first test uses $H_\delta$ with $\delta=1/(1+2(h+k))$, and the second uses the unit quadratic. For the third, use the unit quadratic up to $t=1/(1+h)$ and its affine continuation to the right. The first step reaches the join, and $k>1$ lands in the negative quadratic region. For the fourth take the unit quadratic on the positive side and a Huber continuation on the negative side with width $(h-1)/(1+2k)$ for $h>1$. The four functions are convex and $1$-smooth. If $h\ge4$ use the fourth term for $k\le2$ and the quadratic for $k\ge2$. If $k\ge4$ use the third term for $h\le2$ and the quadratic for $h\ge2$. On $[0,4]^2$ the rational interval test in \texttt{det\_lower} covers 73 rectangles with maximum bisection depth 22. On each the largest of the four lower enclosures exceeds or equals $2(659/10000)$. The recursive rate in Theorem~\ref{thm:random} uses the four-block certificate.

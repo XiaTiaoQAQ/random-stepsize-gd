@@ -1,0 +1,68 @@
+Lean (version 4.14.0, arm64-apple-darwin23.6.0, commit 410fab728470, Release)
+lean/Quadrants.lean
+'Quadrants.eightPSD' does not depend on any axioms
+'Quadrants.endpoints' does not depend on any axioms
+'Quadrants.endpointVectors' does not depend on any axioms
+'Quadrants.noncommuting' does not depend on any axioms
+'Quadrants.antipodalPairs' does not depend on any axioms
+'Quadrants.minorizationBox' does not depend on any axioms
+'Quadrants.smoothing' does not depend on any axioms
+lean/Reachability.lean
+'Reachability.stage1' does not depend on any axioms
+'Reachability.stage2' does not depend on any axioms
+'Reachability.stage3' does not depend on any axioms
+'Reachability.stage4' does not depend on any axioms
+'Reachability.allInputs' does not depend on any axioms
+lean/Fans.lean
+'Fans.interpolatesTwo' does not depend on any axioms
+'Fans.interpolatesTwelve' does not depend on any axioms
+'Fans.sectorTwo' does not depend on any axioms
+'Fans.sectorTwelve' does not depend on any axioms
+'Fans.nonseparable' does not depend on any axioms
+'Fans.exactExtrema' does not depend on any axioms
+lean/AnglePair.lean
+'AnglePair.strip0' does not depend on any axioms
+'AnglePair.strip1' does not depend on any axioms
+'AnglePair.strip2' does not depend on any axioms
+'AnglePair.strip3' does not depend on any axioms
+'AnglePair.strip4' does not depend on any axioms
+'AnglePair.strip5' does not depend on any axioms
+'AnglePair.strip6' does not depend on any axioms
+'AnglePair.strip7' does not depend on any axioms
+lean/ClassValue.lean
+'ClassValue.shiftedEnvelope' does not depend on any axioms
+'ClassValue.commonRoots' does not depend on any axioms
+'ClassValue.zeroRadialDrift' does not depend on any axioms
+'ClassValue.upperRoots' does not depend on any axioms
+'ClassValue.negativeValueDrift' does not depend on any axioms
+'ClassValue.lowerRoots' does not depend on any axioms
+'ClassValue.positiveValueDrift' does not depend on any axioms
+lean/Recursive.lean
+'Recursive.multipliersAndGain' does not depend on any axioms
+'Recursive.coefficientCoordinates' does not depend on any axioms
+'Recursive.linearBalances' does not depend on any axioms
+'Recursive.reducedGradientFactors' does not depend on any axioms
+'Recursive.endpointGradientFactors' does not depend on any axioms
+'Recursive.polarizedMatrixAndKernel' does not depend on any axioms
+'Recursive.positivePrincipal' does not depend on any axioms
+lean/TwoStep.lean
+'TwoStep.weightsAndFlow' does not depend on any axioms
+'TwoStep.scalarQuadratic' does not depend on any axioms
+'TwoStep.kernelVector' does not depend on any axioms
+'TwoStep.positiveRestriction' does not depend on any axioms
+'TwoStep.huberAttains' does not depend on any axioms
+'TwoStep.deterministicCover' does not depend on any axioms
+'TwoStep.strictSeparation' does not depend on any axioms
+lean/StableScale.lean
+'StableScale.tangentCoefficients' does not depend on any axioms
+'StableScale.antipodalGap' does not depend on any axioms
+'StableScale.flipMargin' does not depend on any axioms
+'StableScale.driftLoss' does not depend on any axioms
+'StableScale.planarGain' does not depend on any axioms
+'StableScale.massBound' does not depend on any axioms
+'StableScale.criticalBandProbabilities' does not depend on any axioms
+'StableScale.thinnedLawMargins' does not depend on any axioms
+'StableScale.confidenceWindowMargins' does not depend on any axioms
+lean/RareEndpoint.lean
+'RareEndpoint.geometricMass' does not depend on any axioms
+'RareEndpoint.finalMargin' does not depend on any axioms

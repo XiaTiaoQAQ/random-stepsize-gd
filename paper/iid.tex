@@ -1,0 +1,37 @@
+\section{Optimal i.i.d. steps for expected terminal error}\label{sec:iid}
+The following result applies even when the common distribution is chosen anew for each horizon. Normalize $M=1$. For $T\ge1$ define $h_T\in(1,2)$ as the unique solution of
+\[
+ (h_T-1)^{2T}(1+2Th_T)=1 .
+\]
+\begin{theorem}\label{thm:iid-risk}
+Among all i.i.d. nonnegative steps, the minimum worst-case expected terminal objective gap divided by $M\norm{x_0-x_*}^2$ on the smooth convex class is exactly $1/[2(1+2Th_T)]$. Its unique optimizing law is the point mass at $h_T/M$. In particular the optimal exponent in this metric is one. On the strongly convex class the minimum worst-case expected relative squared distance is exactly $((\kappa-1)/(\kappa+1))^{2T}$, attained by the constant $2/(M+m)$. The same exact value and unique optimizing law hold for expected relative objective error.
+\end{theorem}
+\begin{proof}
+Let $H$ be the common dimensionless step, let $a=\E H$ and start at $1$ in one dimension. If $\E H^2=\infty$, the unit quadratic has infinite expected error, by independence and Tonelli. Otherwise a scalar quadratic of normalized curvature $t$ has expected relative squared distance
+\[
+ [\E(1-tH)^2]^T=[(1-ta)^2+t^2\operatorname{Var}H]^T .
+\]
+For the ordinary convex class also test the Huber function $H_\delta(x)$ quadratic on $[-\delta,\delta]$ and affine beyond it. Its gradient is bounded above by $\delta$ and $H_\delta(x)\ge\delta x-\delta^2/2$ everywhere. Pathwise $x_T\ge1-\delta\sum H_j$, including on paths which cross zero. Thus $\E H_\delta(x_T)\ge\delta-(Ta+1/2)\delta^2$. Taking $\delta=(1+2Ta)^{-1}$ and using the unit quadratic gives a lower bound of
+\[
+ \frac12\max\{(1+2Ta)^{-1},\ [(1-a)^2+\operatorname{Var}H]^T\}.
+\]
+Its minimum over $a\ge0$ and variance $\ge0$ occurs uniquely at $(h_T,0)$, by strict monotonicity of the two zero-variance branches on $[1,2]$. Kim's constant-step theorem gives precisely the matching upper bound on general smooth convex functions \cite[Thm.~1]{Kim}. This invokes only the established deterministic constant-step result. The Huber argument itself also applies to dependent steps with $Ta$ replaced by the total expected mass.
+ 
+For strongly convex problems apply the quadratic test at $t=1/\kappa$ and at $t=1$. The maximum of $|1-a/\kappa|$ and $|1-a|$ is minimized at $2\kappa/(1+\kappa)$. The sector bound at the same constant step gives its matching pointwise distance contraction for every function. The two endpoint quadratics have the same relative objective and squared-distance ratios. Taylor, Hendrickx and Glineur \cite[Thm.~3.3]{PGM} give the matching per-step function-value contraction at $2/(M+m)$ by taking the nonsmooth term identically zero. The scalar variance term proves uniqueness for both strong metrics. A noncommuting planar block initialized at its minimum can be appended to any scalar hard instance as in Section~\ref{sec:other}.
+\end{proof}
+
+\paragraph{A single two-dimensional test and conditionally constant means.}
+The three exact values of Theorem~\ref{thm:iid-risk} also hold if the step laws are allowed to depend on the past and on the objective, provided that their conditional means all equal the same initially sampled nonnegative $A$. The filtration includes $A$ and the full step history before each draw. This includes arbitrary mixtures of i.i.d.\ laws, hence every length-$T$ marginal of an infinitely exchangeable nonnegative sequence. In each metric one fixed two-dimensional instance forces the lower bound simultaneously for all these policies.
+
+For the strong comparisons take the two endpoint quadratics. Assign weight $1/(1+m)$ to curvature $m$ and $m/(1+m)$ to curvature one in the initial squared norm or initial gap, respectively. For each coordinate and finite $A$, conditional Jensen gives $\E[x_{t+1,i}^2\mid\mathcal F_t]\ge (1-\lambda_i A)^2 x_{t,i}^2$. Iteration bounds the weighted loss below by
+\[
+   \frac{(1-mA)^{2T}+m(1-A)^{2T}}{1+m}.
+\]
+It is strictly convex in $A$, with zero derivative at $2/(1+m)$ and the asserted minimum. For the ordinary test let $r=h_T$, $\delta=(1+2Tr)^{-1}=(r-1)^{2T}$. Use $H_\delta$ and the unit quadratic, both started at one, with initial squared-radius shares $w$ and $1-w$, where
+\[
+      w=\frac{(r-1)^{2T-1}}{\delta^2+(r-1)^{2T-1}} .
+\]
+The direct-sum objective $f(u,v)=w H_\delta(u/\sqrt{w})+(1-w)\tfrac12(v/\sqrt{1-w})^2$ initialized at $(\sqrt{w},\sqrt{1-w})$ implements these initial squared-radius shares while keeping both blocks $1$-smooth and convex. The conditional expected Huber gap is at least $\delta-(TA+1/2)\delta^2$ by the bounded gradient and its affine lower support. The quadratic gap is at least $(1-A)^{2T}/2$. Their weighted sum is strictly convex; its derivative vanishes at $r$, where both terms equal $\delta/2$. Conditioning and then integrating over $A$ proves the claim. Conditional first moments suffice for the Huber estimate since $\delta\sum_t H_t$ has finite conditional mean for finite $A$. The quadratic bounds allow infinite second moments. If the common conditional mean is infinite on an initial event, a nonzero unit-curvature coordinate has positive conditional probability of surviving each step on that event, and infinite conditional squared loss at the final draw whenever it survived up to then. At the optimal finite mean both quadratic endpoint factors are nonzero in the strong case, as is the unit-curvature factor in the ordinary case. Equality on the specified hard test forces zero conditional variance along that trajectory: a positive variance at a surviving coordinate creates a strict Jensen loss propagated by the nonzero remaining factors. In particular the unique optimal mixture of i.i.d.\ schedules is the stated constant sequence.
+
+\input{rare-endpoint}
+\input{scales}

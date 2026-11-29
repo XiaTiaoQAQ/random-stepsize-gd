@@ -1,0 +1,37 @@
+\section{Integer witness for the recursive inequality}\label{app:integers}
+All entries below have denominator $W=37\,500\,000$. The row index is $i$ and the column index is $j$ in Lemma~\ref{lem:gram}, starting at zero. The coefficients on $J_i$ in node order are
+\[
+ W a=(37500000,152923485,75312000,111050250,111056250,639480000,639480000).
+\]
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}r|rrrrrrr@{}}
+\toprule
+$We_{ij}$ &0&1&2&3&4&5&6\\\midrule
+0 &0&7693&7534&7652&7810&0&0\\
+1 &41366518&0&12297466&12400598&6666315&0&0\\
+2 &882000&20409375&0&6021375&12384000&0&0\\
+3 &22500&301125&409875&0&249750&0&0\\
+4 &23250&498000&232875&264375&0&0&0\\
+5 &16875&20247000&23346750&117200250&12464625&0&0\\
+6 &16500&33667500&13256250&12373875&116506125&0&0\\\bottomrule
+\end{tabular}
+\medskip
+
+\begin{tabular}{@{}r|rrrrrrr@{}}
+\toprule
+$Wd_{ij}$ &0&1&2&3&4&5&6\\\midrule
+0 &0&90221985&5483500&7324&7540&7417&6688\\
+1 &0&38733000&51041000&28320176&14842835&29102333&15283937\\
+2 &0&5130000&7500&17350500&32255250&15252375&30607875\\
+3 &0&25125&7500&244125&489375&264870000&511500\\
+4 &0&25500&7500&427125&256500&576375&264835875\\
+5 &0&18750&7500&17241375&28366125&281230125&29840625\\
+6 &0&19125&7500&28709625&16088625&29691375&279643500\\\bottomrule
+\end{tabular}
+\end{center}
+In the order $2,3,\ldots,11$, multiply the pivots of the principal submatrix of $H$ by $10^6$ and round down. The resulting integers are
+\[
+ (753560,254228,4751,4246,1192,6840,413,335,308,333).
+\]
+These numbers are obtained before the integer rescaling used in the Lean file.

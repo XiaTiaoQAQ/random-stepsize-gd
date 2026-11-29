@@ -1,0 +1,38 @@
+\subsection{A two-step universal restriction}\label{sec:anglepair}
+There is a dimension-independent improvement to the one-step test in Section~\ref{sec:cert}.
+\begin{proposition}\label{prop:six}
+For $1<\kappa\le301/50$ the i.i.d. inverse-Arcsine method contracts exponentially almost surely from each fixed starting point on every $f\in\mathcal F_{m,M}$. In particular, the infimum condition number for positive exponential growth over all finite-dimensional functions is at least $301/50$.
+\end{proposition}
+\begin{proof}
+The one-step estimate already covers $\kappa\le5$. Translate the minimizer to the origin, write $f(x)=c\norm{x}^2/2+h\varphi(x)$ with the constants introduced in Section~1, and set $G=\nabla\varphi$. Smooth convex interpolation applied to $(\varphi+\norm{\cdot}^2/2)/2$ in both orders gives
+\[
+ \left|\varphi(y)-\varphi(x)-\tfrac12\langle G(y)+G(x),y-x\rangle\right|
+ \le \tfrac14\big(\norm{y-x}^2-\norm{G(y)-G(x)}^2\big).
+\]
+Condition on a current nonzero iterate and rescale space and the function by its radius so that $\norm{x}=1$. Put $w=G(x)$, $a=c/h$, $t=a+s$, $Y=sx-w$, and $v=tG(Y/t)$. An exact hit of zero has conditional probability zero. The next iterate is $Y/t$. Write
+\[
+ D_x=1-\norm w^2,\qquad D_y=\norm Y^2-\norm v^2,\qquad
+ D_c=\norm{Y-tx}^2-\norm{v-tw}^2 .
+\]
+These quantities are nonnegative. Adding the three preceding interpolation bounds around the triangle with vertices $0,x,Y/t$ also gives
+\[
+ t^2D_x+D_y+D_c\ \ge\ 2t\,|\langle x,v\rangle-\langle Y,w\rangle|.
+\]
+For $b>0$, the one-step Green offset at $(z,u)$ exceeds or equals $\operatorname{arsinh} b$ if and only if
+\[
+ \begin{pmatrix}
+ \norm u^2-b^2\norm z^2&\langle z,u\rangle\\
+ \langle z,u\rangle &(1+b^2)\norm z^2
+ \end{pmatrix}\succeq0 .
+\]
+Here $z\ne0$ and the offset uses the normalized pair $z/\norm z,u/\norm z$. This criterion is the equation for the confocal ellipse in Lemma~\ref{lem:green} and is valid in every dimension.
+
+An integer certificate shows the first ellipse at $(x,w)$ with $b_1=47/50$ and the second at $(Y,v)$ with $b_2=4/5$ cannot both hold for $351/251\le a\le3/2$, $4/5\le s\le1$. To see how the certificate implies this, use the $3\times3$ positive semidefinite Gram matrix of $x,w,v$, which is nonzero since $\norm x=1$. For each parameter box, the eleven integer weights in \texttt{angle-pair.json} specify five nonnegative multipliers for $D_x,D_y,D_c$ and the two signed triangle bounds, followed by two symmetric $2\times2$ positive semidefinite multipliers for the ellipses in upper-triangular order. Each weighted sum would be nonnegative. Its $3\times3$ coefficient matrix is strictly negative definite throughout the box. All entries have degree at most two in each parameter. The verifier converts the values at the endpoints and midpoints in both variables to nine Bernstein coefficients and checks strict negative definiteness of every matrix by its leading principal minors. Convex combination proves the assertion throughout each box, including its boundaries.
+
+Let $A=\operatorname{arsinh}1$ and let $d_j=A-g(x_j)$ be the nonnegative deficit of the one-step log drift offset. Write $d_1^*=A-\operatorname{arsinh}b_1$ and $d_2^*=A-\operatorname{arsinh}b_2$. The event $s\ge4/5$ has probability at least $1/5$ since $\cos(\pi/5)=(1+\sqrt5)/4>4/5$. If $d_j<d_1^*$, this event forces $d_{j+1}\ge d_2^*$. Thus
+\[
+  \frac{d_j}{d_1^*}+\frac{5\E[d_{j+1}\mid x_j]}{d_2^*}\ge1.
+\]
+The bounded martingale difference for the deficits gives
+$\liminf_n n^{-1}\sum_{j<n}d_j\ge d_1^*d_2^*/(5d_1^*+d_2^*)>0.017$ almost surely. At $\kappa=301/50$, $A+\log q<0.016$, and this expression is increasing with $\kappa$. The log-increment martingale law then gives strict contraction over $5\le\kappa\le301/50$.
+\end{proof}

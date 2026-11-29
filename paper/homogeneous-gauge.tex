@@ -1,0 +1,28 @@
+\subsection{All-dimension contraction for positively two-homogeneous objectives}\label{sec:homogeneous-gauge}
+When $f\in\mathcal F_{m,M}(\R^d)$ is positively two-homogeneous around its minimizer $x_*=0$ (a natural subclass containing every piecewise-quadratic cone fan in Sections~\ref{sec:cert} and~\ref{sec:fans}), the complementary convex gauge tightens the universal contraction threshold from $8.00001$ to $9.07$ in every finite dimension.
+
+\begin{proposition}\label{prop:homogeneous-gauge}
+Let $f\in\mathcal F_{m,M}(\R^d)$ be positively two-homogeneous around $x_*=0$ in any finite dimension $d\ge 1$. Under the i.i.d.\ Arcsine inverse-stepsize law, every nonoptimal deterministic start satisfies almost surely
+\[
+ \limsup_{n\to\infty}\log R_n\ \le\ \log q(\kappa) + 0.690000.
+\]
+In particular, every positively two-homogeneous objective in $\mathcal F_{m,M}(\R^d)$ contracts exponentially almost surely for every $\kappa\le 9.07$. Combined with the nonuniform twelve-cone planar fan of Proposition~\ref{prop:fans}, the sharp all-dimension homogeneous threshold $\kappa_{\mathrm{hom}}$ satisfies $9.07<\kappa_{\mathrm{hom}}<35$.
+\end{proposition}
+\begin{proof}
+Set $\Phi=(f-m\norm{\cdot}^2/2)/(M-m)$, $p=\nabla\Phi(x)$, $d=x-p$, and normalize $\norm{x}=1$. Both $\Phi$ and $\norm{\cdot}^2/2-\Phi$ are convex, nonnegative, and positively two-homogeneous after shifting $\Phi(0)=0$; hence their square roots multiplied by $\sqrt{2}$ are convex positively one-homogeneous gauges. At $x$, Euler's identity gives $2\Phi(x)=z=\langle x,p\rangle\in[0,1]$ and complementary value $1-z$. Supporting the complementary gauge at $x$ by $d/\sqrt{1-z}$ yields, for every $y\neq 0$ and $z<1$,
+\[
+ \frac{2\Phi(y)}{\norm{y}^2}\ \le\ 1-\frac{\langle d,y\rangle_+^2}{(1-z)\norm{y}^2},
+\]
+with the trivial upper bound $1$ when $z=1$. Write $\norm{p-zx}^2=wz(1-z)$ where $0\le w\le 1$ by cocoercivity of $\Phi$ relative to the origin (any $w\in[0,1]$ suffices at $z\in\{0,1\}$). Put $v=(1+S)/2\in[0,1]$. The next iterate ray is represented by $y=vx-p$. Writing $D=(1-w)z(1-z)$, Lemma~\ref{lem:green} and the preceding gauge support give
+\[
+ g(u,w_0)=\arcosh\bigl(\sqrt{z-D}+\sqrt{1-z-D}\bigr),\qquad
+ Z=1-\frac{(1-z)[v-(1-w)z]_+^2}{(v-z)^2+wz(1-z)},
+\]
+setting $Z=1$ at a zero denominator. Here $Z\in[0,1]$ is a valid upper bound on the next normalized value $2\Phi(y)/\norm{y}^2$.
+
+The bounded nondecreasing piecewise-linear potential $V$ recorded in \path{certificates/homogeneous-gauge.json} satisfies
+\[
+ g(z,w)+\E V(Z)-V(z)\ \le\ 0.690000
+\]
+uniformly on $(z,w)\in[0,1]^2$. Each focal radical has the form $\sqrt{t^2+wt(1-t)}$ ($t=z$ or $1-z$), increasing in both $t$ and $w$. Away from zero denominators $Z$ is nonincreasing in $v$, because on the active branch the derivative of $(v-z+wz)/\sqrt{(v-z)^2+wz(1-z)}$ has the sign of $wz(1-v)\ge 0$; at $w=0$ the removable singularity $Z=1$ at $v=z$ preserves monotonicity. On each of $512$ equal angle bins of $U\in[0,\pi]$ we evaluate a lower dyadic enclosure of its least $v$. On a box $[z_0,z_1]\times[w_0,w_1]$ the subtracted numerator is bounded below by $(1-z_1)[v-(1-w_0)z_1]_+^2$ and the denominator above by $\max_{i=0,1}(v-z_i)^2+w_1\max_{[z_0,z_1]}z(1-z)$. The rational interval bisection in \path{homogeneous_gauge_certificate.py} certifies the inequality on all $133{,}353$ boxes and verifies $0.690000<-\log q(907/100)$. Since $V$ is bounded and nondecreasing, telescoping conditional expectations with the martingale strong law of Section~\ref{sec:cert} yields the stated drift bound in every finite dimension.
+\end{proof}

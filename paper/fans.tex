@@ -1,0 +1,55 @@
+\subsection{Planar families with earlier instability}\label{sec:fans}
+The simple formula \eqref{eq:example} admits alternatives with smaller critical condition number.
+
+\begin{proposition}\label{prop:fans}
+There is an explicit two-hinge planar objective with exact moduli $m,M$ and critical condition number in $(40,41)$. A twelve-cone planar objective has a critical condition number in $(35,36)$ for the stated Arcsine interval. In each family, from every fixed nonzero start, $R_n\to q e^\gamma$ almost surely and in $L^1$, with a constant $\gamma$ specific to that family. The nonuniform twelve-cone construction below also has this root limit and a critical condition number in $(34,35)$. In particular the global infimum for positive almost-sure exponential growth is less than $35$.
+\end{proposition}
+Both constructions use
+$f(x)=c\norm{x}^2/2+(h/2)x^TA_i x$ on cone $i$, with the original $c,h$ and $A_i$ symmetric. In the first, index the cone by $(\sgn x_1,\sgn(x_2-x_1))$. For the second, divide each edge of the unit $\ell^1$ diamond into three equal parts and label the resulting cones counterclockwise from the positive horizontal ray, starting at zero. In each row of the following table the specified matrix is $\left(\begin{smallmatrix}u&v\\v&w\end{smallmatrix}\right)/D$.
+\begin{center}\small
+\begin{tabular}{@{}c r r r r@{}}\toprule
+Cone & $u$ & $v$ & $w$ & $D$\\\midrule
+$(-,-)$&0&15&224&225\\
+$(-,+)$&$-1631$&1856&1729&3375\\
+$(+,-)$&$-784$&165&2464&2475\\
+$(+,+)$&$-29701$&20416&19019&37125\\\midrule
+0&7305141&7397376&$-10920011$&13576992\\
+1&36492937&37052416&$-54731127$&67884960\\
+2&59168393&25714688&$-49062263$&67884960\\
+3&62230153&25714688&$-49062263$&67884960\\
+4&21499529&5349376&$-59244919$&67884960\\
+5&297481&303104&64009&526240\\
+6&38375049&39100416&14882441&67884960\\
+7&38342281&39165952&14751369&67884960\\
+8&37768841&39452672&14608009&67884960\\
+9&38188681&39452672&14608009&67884960\\
+10&37615241&39165952&14464649&67884960\\
+11&56629&57344&15669&105248\\
+\bottomrule\end{tabular}\end{center}
+\begin{proof}
+At every shared boundary the matrices agree on the boundary ray. Consequently both the quadratic and its gradient glue continuously. Each $I\pm A_i$ is positive semidefinite by the two diagonal tests and the determinant. In each family two interior matrices have a nonzero commutator. In the first, the $(-,-)$ sector attains the positive extreme eigenvalue and the $(+,+)$ sector the negative one. In the second, the prescribed $m,M$ are valid exterior bounds. If equality of both moduli is required, append $m$ and $M$ quadratic coordinates initialized at zero. The planar function itself is in $\mathcal F_{m,M}(\mathbb R^2)$.
+
+The first direction kernel reaches $x_1>0$, $|x_2/x_1|\le1/63$ from every starting direction in four steps, with a uniform positive probability. The cone test of Lemma~\ref{lem:doeblin}, using 128 cells per diamond edge and 256 equal $s$ intervals, gives the counts $4,97,160,445,512$. For the second use $|x_2/x_1|\le1/7$, 48 cells per edge and 128 $s$ intervals; the counts are $12,67,133,192$. On either small cone the downward component of $(sI-A_i)u$ is positive for $-1\le s\le1$. At the two endpoints its horizontal to downward ratio brackets $[-1/4,1/4]$. If $t$ is the slope bound and $A_i=(\begin{smallmatrix}a&b\\ b&d\end{smallmatrix})$, the sufficient inequalities are
+\[
+ b>(1+|d|)t,\qquad 1-|a|-bt>(b+(1+|d|)t)/4,\qquad
+ b(1-t^2)-|d-a|t>\xi(1+t^2),
+\]
+with $\xi=1/32$ and $1/4$ respectively. The last inequality bounds $|u\wedge A_i u|$ below by $\xi$; the same derivative argument as in Lemma~\ref{lem:doeblin} minorizes the next angular density. Thus each complete kernel has uniform mixing.
+
+The angular reward and martingale argument of Theorem~\ref{thm:main} apply. The two rational piecewise-linear potentials in \texttt{fan.json} and \texttt{twelve.json} are certified by the same corner and interval-integration procedure, using the actual matrix on every input cone. In the first case the mean corrected offset lies between $0.31501$ and $0.31851$. In the second it lies between $0.33654$ and $0.34076$. Comparing to the exact outward enclosures for $-\log q$ gives the two claimed threshold intervals.
+\end{proof}
+
+\paragraph{A nonuniform twelve-cone fan.}
+There is also a planar family with critical condition number strictly between $34$ and $35$. Use the same piecewise-quadratic formula as above. Number the rays of the diamond with $64$ divisions per edge and keep the indices
+\[
+ 0,21,42,63,91,107,126,150,173,203,205,232.
+\]
+Before ray zero take the symmetric matrix with upper-triangular row $(5811629,5673436,2272237)/10^7$. At each retained ray take its primitive integer direction $(x,y)$ and add the rank-one matrix
+$10^{-8}w\left(\begin{smallmatrix}y^2&-xy\\-xy&x^2\end{smallmatrix}\right)$.
+The successive weights $w$ are
+\begin{gather*}
+ -135395760656/1323,\ 2657,\ 64466131/882,\ -206081/2646,\\
+ -42060,\ 61418,\ 15923,\ -21713,\ -236,\ 49,\ 133,\ 533 .
+\end{gather*}
+The last update returns to the initial matrix. The curvature and noncommutation tests are the same as for the equal-division construction. For the arc $|x_2/x_1|\le1/7$ on the right, the reachability counts with 128 cells per edge and 256 step intervals are $32,200,463,512$. The horizontal endpoint bracket holds on that arc with determinant lower bound $1/8$. The potential in \texttt{moving.json} gives an offset between $0.34332$ and $0.34641$. The lower end exceeds $-\log q(35)$ and the upper end is less than $-\log q(34)$. The mixing and log-increment arguments again give almost-sure and $L^1$ convergence of the root to $q e^\gamma$ from each fixed nonzero start. The prescribed endpoint moduli are admissible bounds; quadratic coordinates can enforce sharp endpoints if desired.
+

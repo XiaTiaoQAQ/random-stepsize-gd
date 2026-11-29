@@ -1,0 +1,25 @@
+PASS four global Hessian bounds, attained endpoints and noncommuting interiors
+PASS uniform five-step minorization: certified cell counts 8 18 60 123 128
+PASS continuous all-angle Arcsine drift offset [0.284780, 0.290610] on 7896 leaf cells
+PASS unique family threshold in (48, 50); positive exponent >0.000018 at 50 and >0.084 at 100
+PASS second-moment, conditional density/truncation and analytic smoothing constants
+PASS 3 Chebyshev nodes at kappa >= 1000: drift >= 0.003132 on 4096 leaf cells
+PASS 4 Chebyshev nodes at kappa >= 55: drift >= 0.003343 on 4096 leaf cells
+PASS 5 Chebyshev nodes at kappa >= 49: drift >= 0.006726 on 4096 leaf cells
+PASS few-step-length lower-bound constants 128*65^K and 128*129^K
+PASS two-step separation: randomized supremum 77/1192, deterministic lower bound 659/10000 (73 rectangles, depth 22)
+PASS recursive gain 146/25: 79 nonnegative multipliers, 14 exact value balances, four kernel directions, ten positive rational LDL pivots
+PASS super-silver exponents: 1.272984 < log_4(146/25) < 1.272985; 0.785555 < log_(146/25)(4) < 0.785556
+PASS block mass, symbolic terminal and translation identities, and exact end-to-end recursion on all 32 depth-two paths
+PASS near-two short steps: 660 polarized and geometric identities, limiting coefficient > 2.9002
+PASS general i.i.d. two-length root bound: 120 polarized identities, 570 triangular weights, kappa >= 2^20 and coefficient > 54/25
+PASS independent identical steps: exact finite-horizon risk and scalar endpoint calculations
+PASS all dimensions: two-step Arcsine drift rules out instability through kappa=301/50 on 64 Bernstein boxes
+PASS all dimensions: normalized-value drift through kappa=77/10 on 2655405 boxes, upper <= -1/1000000
+PASS all dimensions: value-gradient drift through kappa=8 on 164789 boxes, upper <= -1/1000000
+PASS homogeneous contraction through 907/100, offset <= 690000/1000000 in 133353 boxes
+PASS stable-scale planar drift >= 1/2304 and scalar Poisson mass bound 24
+PASS fan uniform mixing and drift [0.315020, 0.318323] in 24436 leaves; family threshold in (40, 41)
+PASS twelve uniform mixing and drift [0.336550, 0.340745] in 15896 leaves; family threshold in (35, 36)
+PASS moving uniform mixing and drift [0.343321, 0.346400] in 20351 leaves; family threshold in (34, 35)
+PASS all core certificates

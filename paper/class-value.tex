@@ -1,0 +1,88 @@
+\subsection{Function-value and squared-gradient certificates}\label{sec:value}
+\begin{proposition}\label{prop:value}
+For every $1<\kappa\le8+10^{-5}$ the i.i.d. inverse-Arcsine iteration converges exponentially almost surely on every finite-dimensional $f\in\mathcal F_{m,M}$ from each nonoptimal deterministic start.
+\end{proposition}
+Translate the minimizer to zero, subtract its value and write
+\[
+ \Phi(x)=\frac{f(x)-m\norm{x}^2/2}{M-m},\quad p=\nabla\Phi(x),\quad d=x-p,\qquad
+ E=\Phi(x)-\norm p^2/2,\quad D=\langle p,d\rangle.
+\]
+Then $\Phi$ is convex and $1$-smooth, $0\le E\le D$, and $\Phi(x)\le\norm x^2/2$. These claims follow by the convex smooth interpolation inequality in both orders with zero; the curvature reduction follows by mollification or by restricting the smoothness and strong convexity inequalities to lines. With $a_0=(\kappa+1)/(\kappa-1)$ and $s=\cos U$, put $a=(1+s)/(a_0+s)$ and $b=(1-s)/(a_0+s)$. The update is $y=a d-bp$, with $0\le a<1$. Scalar equalization gives $\E\log a=\E\log b=\log q$.
+
+For every $0\le t\le1$ one has the dimension-independent envelope
+\begin{equation}\label{eq:value-env}
+                 2\Phi(y)\le\norm{y-t d}^2+2tE.
+\end{equation}
+Indeed the convex function $\Phi^*(v)-\norm v^2/2$ is bounded below by zero and by $\langle d,v\rangle-E$. These inequalities follow directly by taking conjugates of the quadratic upper models of $\Phi$ at $0$ and $x$. The maximum of those two affine lower bounds dominates $t(\langle d,v\rangle-E)$. Taking the supremum of $\langle y,v\rangle-\Phi^*(v)$ proves \eqref{eq:value-env}. At $t=a$ this gives $2\Phi(y)\le b^2\norm p^2+2aE$.
+
+\paragraph{An algebraic bound for smaller condition numbers.}
+If $\Phi(x)>0$ put $\theta=\norm p^2/(2\Phi(x))$. The mean one-step log gain of the radius is at most
+\[
+ L(\theta)=\log q+\operatorname{arsinh}\sqrt\theta.
+\]
+Indeed Lemma~\ref{lem:green} gives its offset as $\arcosh((\norm p+\norm d)/\norm x)$. Since $D\ge E$, one has $\norm d^2\le\norm x^2-\norm p^2/\theta$. Cauchy--Schwarz gives the stated bound. The log gain of $\sqrt{2\Phi}$ is bounded above by the random variable $\tfrac12\log(\theta b^2+(1-\theta)a)$, whose mean we write as $J(\theta)$. Both $L,J$ are concave in $\theta\in[0,1]$ and pointwise increasing in $\kappa$. A closed form is
+\[
+ e^{J(\theta)}=
+ \frac{\sqrt{\kappa-1}}{(1+\sqrt\kappa)^2}
+ \left(X+Y+\sqrt{1-\theta+2XY}\right),\qquad
+ X=\sqrt{(\kappa-1)\theta},\quad Y=\sqrt{\kappa(1-\theta)} .
+\]
+To see this, $u=\tan(U/2)$ has the positive half-Cauchy density, $a=(\kappa-1)/(\kappa+u^2)$ and $b=a u^2$. Integrating $\log|u^2+z|$ under this law gives $2\log|1+\sqrt z|$ for the root with nonnegative real part, by the half-plane Poisson formula or the circle mean used in Lemma~\ref{lem:green}. Factor the numerator $(\kappa-1)\theta u^4+(1-\theta)u^2+\kappa(1-\theta)$: multiplying the two factors from the integral gives the displayed expression, including conjugate roots. The two endpoint cases follow directly or by continuity.
+
+At $\kappa=166/25$ let $\theta_0=4\kappa/(\kappa-1)^2$. Then $1/2<\theta_0<1$, $L(\theta_0)=0$ and $e^{J(\theta_0)}<1<e^{J(1/2)}$ by the exact radical comparisons in the verifier. Thus $J'(\theta_0)<0<L'(\theta_0)$. Choose a weight $0<e<1$ making the derivative of $(1-e)L+eJ$ zero there. By concavity the combination is strictly negative uniformly on the interval, also for every smaller $\kappa$. Apply the log-increment martingale law to the corresponding upper increments for $\norm{x}^{1-e}(\sqrt{2\Phi(x)})^e$. They have uniformly bounded conditional second moments because the logarithm in $J$ lies between the two endpoint log multipliers, each with the square-log bound of Section~2. Since $\sqrt{2\Phi(x)}\le\norm{x}$, this proves exponential decay of $\sqrt{2\Phi(x)}$ and hence of $\norm p$. If $\Phi$ ever vanishes then $p=0$, and all subsequent iterates $ax$ stay in its convex zero set. Finally $x^+=a x-(a+b)p$. In the variation-of-constants formula the products $\prod_{j=i}^{n-1}a_j$ have log $(n-i)\log q+o(n)$ uniformly for $0\le i\le n$, by the ordinary strong law applied to their prefix sums. The coefficients $a+b$ are bounded at fixed $\kappa$. This yields exponential decay of the radius in all cases.
+
+\paragraph{The remaining parameter interval.}
+Use the normalized value $z=2\Phi(x)/\norm x^2$ and the bounded nondecreasing polygonal potential $V(z)$ from \texttt{class-value.json}. The file specifies 129 integers in millionths as values on the equally spaced knots of $[0,1]$. Write
+\[
+ u=\frac{\norm p}{\norm p+\norm d},\quad c'=\frac{D}{\norm p\,\norm d},\quad v=\frac{E}{D},\quad
+ N=u^2+(1-u)^2+2u(1-u)c'.
+\]
+The three parameters lie in $[0,1]$; an undetermined cosine or fraction can be assigned zero. Then
+\[
+ z=\frac{u^2+2vu(1-u)c'}N,\qquad
+ g=\arcosh(1/\sqrt N).
+\]
+Minimizing \eqref{eq:value-env} over $t$ gives an upper bound $Z$ for $2\Phi(y)/\norm y^2$. For $\norm d>0$ the minimizer is $(a-(bD+E)/\norm d^2)_+\le1$. After cancellation the resulting bound is
+\[
+ Z=1-\frac{[(1+s)(1-u)-(1-s)u c'-(a_0+s)u c'v]_+^2}
+ {[(1+s)(1-u)]^2+[(1-s)u]^2-2(1+s)(1-u)(1-s)u c'} .
+\]
+At a zero denominator allow $Z=1$; an exact hit on the minimizer has conditional probability zero. For $\norm d=0$ the trivial upper bound one suffices. At fixed $s,u,c',v$ this enclosure can only decrease as $\kappa$ increases. It is nondecreasing in $u,v$ and in $(1-s)/(1+s)$. For the last assertions, when the numerator before squaring is positive divide both numerator and denominator by $[(1+s)(1-u)-(1-s)uc']^2$. With $w=(1-s)u/[(1+s)(1-u)]$ the denominator ratio is $1+w^2(1-c'^2)/(1-wc')^2$. The numerator ratio is the square of one minus a nonnegative increasing term, proportional to $[u/(1-u)]v c'(a_0+s)/[(1+s)(1-wc')]$. Here $(a_0+s)/(1+s)$ increases as $s$ decreases. Once the positive part vanishes $Z=1$. Limits cover the degenerate endpoints.
+
+The rational interval computation proves
+\[
+ \log q(77/10)+g+\E_s V(Z)-V(z)\le-10^{-6}
+\]
+on the entire three-dimensional parameter cube with $Z$ evaluated at $\kappa=33/5$. To describe the calculation, bisect boxes in $u,c',v$. Bound $1-N$ above by maximizing $2u(1-u)$ and using the lower cosine endpoint. The minimum input $z$ is at the low endpoints of $u,v$ and at one of the cosine endpoints: $z$ is increasing in $u,v$ and linear fractional in $c'$. For the integral use 256 equal angle bins, the upper endpoints of $u,v$ and the lower cosine-of-angle bound in each bin. Use the upper $c'$ to bound the numerator before squaring below and the lower $c'$ to bound the denominator above. If the lower numerator is nonpositive allow one. Every potential lookup and elementary function is bounded outwards; a box is accepted only when the resulting upper drift is strictly negative in integer millionths. The computation terminates after 2,655,405 accepted boxes. For $33/5\le\kappa\le77/10$, monotonicity of $q$ and the enclosure, and monotonicity of $V$, preserve the estimate. The bounded correction telescopes and the log-increment martingale law proves Proposition~\ref{prop:value}. The strict margin also covers $77/10\le\kappa\le77/10+10^{-5}$. The enclosure for $Z$ only improves, while $(\log q)'=1/[\sqrt\kappa(\kappa-1)]<1/12$ on this interval. Thus the global infimum is strictly larger than $77/10$.
+
+\paragraph{Adding the squared gradient.}
+Let $0<\beta<1$, $C=1-\beta$, $p'=\nabla\Phi(y)$ and set
+\[
+ z_\beta(x)=\frac{2\Phi(x)+\beta\norm p^2}{(1+\beta)\norm x^2}.
+\]
+The interpolation inequality with zero gives $\norm{p'}^2\le2\Phi(y)$, so $z_\beta(y)\le z(y)\le1$. Evaluating the affine conjugate minorant used for \eqref{eq:value-env} at $p'$ gives
+\[
+ 2\Phi(y)+\beta\norm{p'}^2
+ \le 2\langle y-td,p'\rangle-C\norm{p'}^2+2tE
+ \le C^{-1}\norm{y-td}^2+2tE .
+\]
+For $d\ne0$ the minimizing $t$ is $(\langle y,d\rangle-CE)_+/\norm d^2\le a\le1$. Write $A=(1+s)(1-u)$, $B=(1-s)u$, $D_0=(a_0+s)uc'v$ and $Y=A^2+B^2-2ABc'$. Combining the unconditional bound by $z(y)$ with the new envelope yields
+\[
+ \begin{split}
+ z_\beta(x)&=\frac{u^2+2uc'(1-u)v/(1+\beta)}{N},\\
+ z_\beta(y)&\le Z_\beta
+ =\min\left\{1-\frac{[A-Bc'-D_0]_+^2}{Y},
+    \frac{1-[A-Bc'-CD_0]_+^2/Y}{1-\beta^2}\right\}.
+ \end{split}
+\]
+At a zero denominator use one. If $d=0$, take $c'=0$; the bound by one suffices. The input is increasing in $u,v$ and linear fractional in $c'$. Both candidate upper bounds have the same monotonicities in $u,v,s,\kappa$ as the unshifted bound, since the positive part now uses $Cv$ in place of $v$. The boxwise numerator and denominator bounds in the preceding paragraph therefore apply to both candidates separately.
+
+Take $\beta=3/5$. With the 65 rational knot values in \texttt{shifted-value.json} and 512 equal angle bins, exact outward rounding on 164,789 boxes gives
+\[
+  \log q(8)+g+\E_s V(Z_\beta)-V(z_\beta(x))\le-10^{-6},
+       \qquad Z_\beta\text{ evaluated at }\kappa=77/10.
+\]
+This proves a negative corrected drift on $[77/10,8]$. For $8\le\kappa\le8+10^{-5}$ the envelope only improves and $(\log q)'<1/12$, so the corrected drift is at most $-10^{-6}+10^{-5}/12<0$. The log-increment martingale law proves the asserted almost-sure exponential contraction. Bounded root multipliers at fixed moduli also give $\limsup_n\E R_n<1$ on this interval by reverse Fatou.
+
+\paragraph{Projection objectives.}
+The equality case $\norm{2p(x)-x}=\norm x$ at every point admits an exact rate for all $\kappa$. Since $x\mapsto2p(x)-x$ is $1$-Lipschitz and fixes zero, equality in the triangle inequality along every radius implies positive homogeneity. Integration along a radius gives $\Phi(x)=\langle x,p(x)\rangle/2=\norm{p(x)}^2/2$. Thus $E=D=0$. The convex interpolation inequality shows that $\langle p(y),d(x)\rangle\le0$ for all $x,y$ (equivalently, use the affine conjugate bound above at $v=p(y)$). Let $K$ be the closed convex cone generated by all $p(y)$. Then $p(x)\in K$, $d(x)\in K^\circ$, and they are orthogonal. Thus $p=P_K$ by the polar projection decomposition. Conversely any closed convex cone gives such an example with $\Phi(x)=\norm{P_K x}^2/2$. The bound at $t=a$ now gives $\norm{p(y)}\le b\norm{p(x)}$. The triangular recursion just used, together with $\E\log b=\log q$, yields $\limsup\log R_n\le\log q$. Lemma~\ref{lem:green} gives the reverse bound for every objective; hence $R_n\to q$ almost surely and in $L^1$ for this family.
